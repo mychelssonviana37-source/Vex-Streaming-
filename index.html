@@ -115,11 +115,33 @@ button{font:inherit;color:inherit;cursor:pointer}.app{position:relative;z-index:
 .profile-hero{text-align:center;padding:5px 0 15px}.profile-avatar{width:86px;height:86px;border-radius:50%;margin:0 auto 11px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#f27bff,#6755ff 55%,#39d9ff);border:3px solid #ffffff70;box-shadow:0 0 0 6px #ffffff0c,0 0 32px #ad55ff66;font-size:32px;font-weight:950}
 .profile-hero h2{font-size:19px;margin:0 0 5px}.profile-email{font-size:10px;color:#c8b9e8;overflow-wrap:anywhere}.profile-state{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:5px 9px;border-radius:20px;background:#ffffff0e;border:1px solid #ffffff20;font-size:8px;color:#d9cbf4}.profile-state i{width:6px;height:6px;border-radius:50%;background:#8bffca;box-shadow:0 0 9px #8bffca}
 .profile-fields{display:grid;gap:11px;margin-top:5px}.profile-field label{display:block;font-size:9px;color:#cbbde8;margin:0 0 6px 2px}.profile-field input{width:100%;height:40px;border:1px solid #ffffff2b;border-radius:11px;background:#ffffff0d;color:#fff;padding:0 12px;outline:none;font:inherit;font-size:11px}.profile-field input:focus{border-color:#d28aff;box-shadow:0 0 0 3px #b45cff22}.profile-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}.profile-btn{min-height:39px;border-radius:12px;border:1px solid #ffffff32;background:#ffffff12;color:#fff;font-size:10px;font-weight:800;padding:9px 10px}.profile-btn.primary{border:0;background:linear-gradient(100deg,#c45cff,#7657ff);box-shadow:0 7px 22px #9b50ff55}.profile-btn.google{grid-column:1/-1;background:#fff;color:#24202b;border:0;display:flex;align-items:center;justify-content:center;gap:9px}.profile-btn.google b{font-size:15px;color:#4285f4}.profile-btn:disabled{opacity:.5;cursor:not-allowed}.profile-note{font-size:8px;line-height:1.55;color:#b9acd6;margin:12px 2px 0}.profile-note a{color:#d8a7ff}.profile-divider{height:1px;background:#ffffff19;margin:15px 0 12px}.profile-logout{width:100%;margin-top:8px;color:#ffb4c3;border-color:#ff9aaa44;background:#ff668a12}.profile-hidden{display:none!important}
-.vex-toast{z-index:90}
-.profile-btn.is-loading:before{content:"";width:13px;height:13px;border-radius:50%;border:2px solid #7657ff44;border-top-color:#7657ff;animation:vexSpin .7s linear infinite;display:inline-block}
-@keyframes vexSpin{to{transform:rotate(360deg)}}
-@supports (bottom:max(8px,env(safe-area-inset-bottom))){.bottom-nav{bottom:max(8px,env(safe-area-inset-bottom))}}
 @media(max-width:520px){.profile-card{padding:17px;border-radius:21px}.profile-avatar{width:78px;height:78px}.profile-actions{gap:7px}.profile-btn{font-size:9px}}
+</style>
+
+
+<style>
+/* VEX TV services — extensão visual sem substituir o tema existente */
+.vex-tv-section{margin:22px 0 18px;padding:18px;border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(145deg,#211633d9,#100d1cdd);box-shadow:0 16px 38px #0005}
+.vex-tv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+.vex-tv-kicker{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:#c99aff;font-weight:900}
+.vex-tv-title{font-size:clamp(18px,2vw,25px);font-weight:950;color:#fff;margin:4px 0 0}
+.vex-tv-subtitle{font-size:11px;color:#c9bfda;margin-top:5px;line-height:1.5}
+.vex-tv-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.vex-tv-card{min-width:0;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:13px 8px;border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(150deg,#ffffff17,#ffffff08);color:#fff;cursor:pointer;transition:transform .22s,border-color .22s,background .22s;box-shadow:inset 0 1px 0 #ffffff12}
+.vex-tv-card:hover,.vex-tv-card:focus-visible{transform:translateY(-4px);border-color:#c78bff;background:linear-gradient(150deg,#a34dff32,#ffffff0b);outline:none}
+.vex-tv-logo{width:100%;min-height:44px;display:grid;place-items:center;text-align:center;font-weight:1000;letter-spacing:-.7px;font-size:clamp(14px,1.5vw,20px);line-height:1.05;text-shadow:0 2px 14px #0008}
+.vex-tv-logo.caze{font-style:italic;color:#fff}.vex-tv-logo.max{font-size:29px;letter-spacing:-2px;color:#fff}.vex-tv-logo.paramount{font-size:14px;color:#a9c9ff}.vex-tv-logo.crunchy{font-size:13px;color:#ff9b32;letter-spacing:-.5px}.vex-tv-logo.globo{font-size:18px;color:#fff}
+.vex-tv-name{font-size:10px;color:#e7def5;font-weight:800;text-align:center}
+.vex-tv-tag{font-size:8px;letter-spacing:1px;color:#b9a9d4;text-transform:uppercase}
+.vex-tv-player-wrap{margin-top:16px;padding-top:15px;border-top:1px solid #ffffff1c}
+.vex-tv-player-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.vex-tv-player-head strong{font-size:12px;color:#fff}.vex-tv-player-head span{font-size:9px;color:#bcaed2}
+.vex-tv-player{aspect-ratio:16/9;width:100%;max-height:420px;border:1px solid #ffffff26;border-radius:15px;background:radial-gradient(ellipse at 50% 40%,#392456,#09070e 72%);display:grid;place-items:center;text-align:center;padding:20px;color:#e8def8;overflow:hidden}
+.vex-tv-player-inner{max-width:420px}.vex-tv-player-icon{font-size:32px;margin-bottom:8px}.vex-tv-player strong{display:block;font-size:14px}.vex-tv-player p{font-size:10px;color:#c4b6dc;line-height:1.6;margin:7px 0 12px}
+.vex-tv-player button{border:1px solid #ffffff35;border-radius:20px;padding:8px 14px;background:#a64dff30;color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.vex-tv-note{font-size:9px;color:#a99bbd;margin-top:9px;line-height:1.5}
+@media(max-width:900px){.vex-tv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.vex-tv-section{padding:13px;margin:16px 0}.vex-tv-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vex-tv-card{min-height:105px}.vex-tv-head{align-items:flex-start;flex-direction:column}.vex-tv-player{aspect-ratio:9/16;max-height:65svh}}
 </style>
 
 </head>
@@ -248,6 +270,25 @@ function setDeviceMode(mode,button){
    <div class="search-wrap"><input id="search" aria-label="Buscar no VEX" placeholder="Buscar no VEX..." style="margin-top:14px;width:100%;padding:10px 13px;border-radius:20px;border:1px solid #ffffff30;background:#ffffff12;color:white;font-size:10px;outline:none"></div>
    <div class="vex-empty" id="vex-empty">Nenhum resultado encontrado. Tente outro termo.</div>
    <div class="section-title"><h2>Acesso rápido</h2><span>Seu VEX</span></div>
+
+   <section class="vex-tv-section" id="vex-canais" aria-label="Serviços de TV">
+    <div class="vex-tv-head">
+     <div><div class="vex-tv-kicker">VEX · TV & STREAMING</div><h2 class="vex-tv-title">Seus serviços em um só lugar</h2><div class="vex-tv-subtitle">Acesse as páginas oficiais ou prepare uma transmissão autorizada.</div></div>
+    </div>
+    <div class="vex-tv-grid">
+     <button class="vex-tv-card" type="button" onclick="vexOpenService('CazéTV','https://www.youtube.com/@CazeTV')"><span class="vex-tv-logo caze">CazéTV</span><span class="vex-tv-name">CazéTV</span><span class="vex-tv-tag">Canal oficial</span></button>
+     <button class="vex-tv-card" type="button" onclick="vexOpenService('HBO Max','https://www.max.com/br/pt')"><span class="vex-tv-logo max">max</span><span class="vex-tv-name">HBO Max</span><span class="vex-tv-tag">Site oficial</span></button>
+     <button class="vex-tv-card" type="button" onclick="vexOpenService('Paramount+','https://www.paramountplus.com/br/')"><span class="vex-tv-logo paramount">PARAMOUNT+</span><span class="vex-tv-name">Paramount+</span><span class="vex-tv-tag">Site oficial</span></button>
+     <button class="vex-tv-card" type="button" onclick="vexOpenService('Crunchyroll','https://www.crunchyroll.com/pt-br')"><span class="vex-tv-logo crunchy">crunchyroll</span><span class="vex-tv-name">Crunchyroll</span><span class="vex-tv-tag">Site oficial</span></button>
+     <button class="vex-tv-card" type="button" onclick="vexOpenService('Globoplay','https://globoplay.globo.com/')"><span class="vex-tv-logo globo">globoplay</span><span class="vex-tv-name">Globoplay</span><span class="vex-tv-tag">Site oficial</span></button>
+    </div>
+    <div class="vex-tv-player-wrap">
+     <div class="vex-tv-player-head"><strong>PLAYER VEX · TV AO VIVO</strong><span id="vex-tv-player-status">Aguardando fonte autorizada</span></div>
+     <div class="vex-tv-player" id="vex-tv-player"><div class="vex-tv-player-inner"><div class="vex-tv-player-icon">▣</div><strong>Nenhuma transmissão selecionada</strong><p>Este player está preparado para receber uma fonte oficial que permita incorporação. No momento, não há transmissão disponível.</p><button type="button" onclick="vexTvPlayerInfo()">Como funciona?</button></div></div>
+     <div class="vex-tv-note">O VEX não incorpora transmissões de terceiros sem autorização. Os cards abrem os canais e serviços em suas páginas oficiais.</div>
+    </div>
+   </section>
+
    <section class="vex-quick-tools" aria-label="Acesso rápido">
     <button class="vex-tool" onclick="openInfo('Minha lista','Aqui ficarão os títulos que você salvar para assistir depois.')"><span class="vex-tool-icon">♡</span><b>Minha lista</b><small>Seus favoritos</small></button>
     <button class="vex-tool" onclick="openInfo('Histórico','Acompanhe os títulos que você abriu e continue de onde parou.')"><span class="vex-tool-icon">◷</span><b>Histórico</b><small>Continue depois</small></button>
@@ -271,7 +312,7 @@ function setDeviceMode(mode,button){
   </aside>
  </div>
 </div>
-<nav class="bottom-nav"><button title="Filmes" onclick="vexNav('Filmes')">▣</button><button title="Séries" onclick="vexNav('Séries')">▻</button><button class="home" title="VEX" onclick="vexNav('Inicio')">V</button><button title="Canais" onclick="openInfo('Canais','Ainda não há canais disponíveis no VEX.')">◉</button><button title="Minha lista" onclick="openInfo('Minha lista','Sua lista pessoal do VEX aparece aqui.')">♡</button></nav>
+<nav class="bottom-nav"><button title="Filmes">▣</button><button title="Séries">▻</button><button class="home" title="VEX">V</button><button title="Canais">◉</button><button title="Minha lista">♡</button></nav>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><div class="modal-head"><h2 id="modal-title">Assistir</h2><button class="close" onclick="closeModal()">×</button></div><div id="modal-copy" style="font-size:12px;color:#ded5f5">Escolha um servidor para reproduzir.</div><div class="servers"><button class="active" onclick="setServer(this,'Embed')">EMBED · Principal</button><button onclick="setServer(this,'MDB')">MDB · Alternativo</button></div><div class="player" id="player"><div style="height:100%;display:grid;place-items:center;color:#cfc2ed;font-size:12px">Selecione um título para carregar o player</div></div><div style="font-size:10px;color:#cfc2ed;margin-top:9px" id="server-status">Servidor selecionado: Embed</div></div></div>
 <script>
 const urls={
@@ -281,7 +322,6 @@ const urls={
 };
 let currentId='tt29355505',server='Embed';
 function playMovie(id){currentId=id;server='Embed';document.getElementById('modal-title').textContent=({tt29355505:'Toy Story 5',tt32890033:'Minions & Monsters',tt2709692:'O Grinch'})[id]||'Assistir';document.getElementById('modal-copy').textContent='Escolha um servidor para reproduzir.';document.getElementById('modal').classList.add('open');loadPlayer()}
-function vexNav(name){if(name==='Inicio'){window.scrollTo({top:0,behavior:'smooth'});return}const b=document.querySelectorAll('.tabs button')[name==='Séries'?1:0];if(b)filterTab(b,name);if(name==='Filmes')document.getElementById('movie-list').scrollIntoView({behavior:'smooth',block:'center'})}
 function playAnime(){openInfo('Anime','O catálogo de animes será exibido nesta seção.')}
 function loadPlayer(){let url=urls[currentId];if(server==='MDB'){document.getElementById('player').innerHTML='<div style="height:100%;display:grid;place-items:center;padding:20px;text-align:center;color:#ded5f5;font-size:12px">O endereço do servidor MDB ainda não foi informado. Selecione Embed para assistir.</div>';document.getElementById('server-status').textContent='Servidor selecionado: MDB';return}document.getElementById('player').innerHTML='<iframe src="'+url+'" allow="autoplay *; encrypted-media *; picture-in-picture *; fullscreen *; clipboard-write *; accelerometer *; gyroscope *" allowfullscreen loading="lazy"></iframe>';document.getElementById('server-status').textContent='Servidor selecionado: Embed'}
 function setServer(btn,name){document.querySelectorAll('.servers button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');server=name;loadPlayer()}
@@ -307,12 +347,12 @@ function filterTab(btn,name){document.querySelectorAll('.tabs button').forEach(x
   </div>
   <div class="profile-actions">
    <button class="profile-btn primary" id="profile-save" onclick="saveVexProfile()">Salvar perfil</button>
-   <button class="profile-btn" id="profile-reset" onclick="resetVexPhoto()">Usar foto Google</button>
+   <button class="profile-btn" onclick="resetVexPhoto()">Usar foto Google</button>
    <button class="profile-btn google" id="google-login" onclick="googleLogin()"><b>G</b> Continuar com Google</button>
   </div>
   <div class="profile-divider"></div>
   <button class="profile-btn profile-logout profile-hidden" id="profile-logout" onclick="googleLogout()">Sair da conta</button>
-  <p class="profile-note" id="profile-note">Visitante: nome e foto ficam somente neste navegador. Entre com Google para usar o perfil da sua conta.</p>
+  <p class="profile-note" id="profile-note">A foto escolhida neste aparelho fica salva somente neste navegador. Para login Google real, o administrador do VEX precisa conectar o projeto Firebase e cadastrar o domínio oficial.</p>
  </div>
 </section>
 
@@ -327,105 +367,52 @@ const vexSearch=document.getElementById('search');if(vexSearch){vexSearch.addEve
 
 <script>
 const VEX_PROFILE_KEY='vex-profile-local-v1';
-const VEX_PHOTO_TYPES=['image/jpeg','image/png','image/webp','image/gif'];
-let vexAuthUser=null,vexAuthStatus='loading',vexBusy='',vexPreview=null;
-function getLocalVexProfile(){try{return JSON.parse(localStorage.getItem(VEX_PROFILE_KEY)||'{}')||{}}catch(e){return {}}}
-function setLocalVexProfile(v){try{localStorage.setItem(VEX_PROFILE_KEY,JSON.stringify(v));return true}catch(e){showVexToast('Não foi possível salvar neste navegador.');return false}}
-function openProfile(){const el=document.getElementById('profile-overlay');if(!el)return;el.classList.add('open');renderVexProfile(true);}
+let vexAuthUser=null;
+function getLocalVexProfile(){try{return JSON.parse(localStorage.getItem(VEX_PROFILE_KEY)||'{}')}catch(e){return {}}}
+function setLocalVexProfile(v){try{localStorage.setItem(VEX_PROFILE_KEY,JSON.stringify(v))}catch(e){showVexToast('Não foi possível salvar a foto neste navegador.')}}
+function openProfile(){const el=document.getElementById('profile-overlay');if(!el)return;el.classList.add('open');renderVexProfile();}
 function closeProfile(){document.getElementById('profile-overlay')?.classList.remove('open')}
-function setVexAvatar(el,photo,name,alt){
- if(!el)return;const initial=(name.trim().charAt(0).toUpperCase()||'V');el.textContent=initial;if(!photo)return;
- const img=new Image();img.alt=alt;img.referrerPolicy='no-referrer';img.onerror=()=>{el.textContent=initial};img.src=photo;el.textContent='';el.appendChild(img);
-}
-function getDevicePhoto(uid){return (getLocalVexProfile().devicePhotos||{})[uid]||''}
-function setDevicePhoto(uid,data){const l=getLocalVexProfile();l.devicePhotos=l.devicePhotos||{};if(data)l.devicePhotos[uid]=data;else delete l.devicePhotos[uid];return setLocalVexProfile(l)}
-function renderVexProfile(fillName){
+function renderVexProfile(){
  const local=getLocalVexProfile(),u=vexAuthUser;
- const name=u?(u.displayName||(u.email||'').split('@')[0]||'Usuário VEX'):(local.name||'Visitante VEX');
- const pending=u?getDevicePhoto(u.uid):'';
- const preview=u&&vexPreview&&vexPreview.uid===u.uid?vexPreview.data:'';
- const photo=u?(preview||pending||u.photoURL||''):(local.customPhoto||'');
+ const name=(u&&u.displayName)||local.name||'Visitante VEX';
+ const email=(u&&u.email)||'Entre com Google para sincronizar sua conta';
+ const photo=local.customPhoto||(u&&u.photoURL)||'';
  document.getElementById('profile-title').textContent=name;
- document.getElementById('profile-email').textContent=u?(u.email||''):'Entre com Google para acessar sua conta';
- if(fillName)document.getElementById('profile-name').value=u?(u.displayName||''):(local.name||'');
- document.getElementById('profile-state-text').textContent=u?(pending&&!preview?'Conectado · foto só neste aparelho':'Conta Google conectada'):(vexAuthStatus==='loading'?'Verificando sessão…':'Visitante');
- setVexAvatar(document.getElementById('profile-avatar'),photo,name,'Foto de perfil');
- setVexAvatar(document.getElementById('profile-trigger'),photo,name,'Perfil');
- const login=document.getElementById('google-login'),out=document.getElementById('profile-logout');
- const loading=vexBusy==='login'||(!u&&vexAuthStatus==='loading');
- login.classList.toggle('profile-hidden',!!u);login.classList.toggle('is-loading',loading);login.disabled=loading||!!vexBusy;
- if(loading)login.textContent=vexBusy==='login'?'Entrando…':'Carregando…';else login.innerHTML='<b>G</b> Continuar com Google';
- out.classList.toggle('profile-hidden',!u);out.disabled=!!vexBusy;out.textContent=vexBusy==='logout'?'Saindo…':'Sair da conta';
- const save=document.getElementById('profile-save');save.disabled=!!vexBusy;
- save.textContent=vexBusy==='save'?'Salvando…':(u?'Salvar alterações':'Salvar neste aparelho');
- document.getElementById('profile-reset').disabled=!!vexBusy;
- document.getElementById('profile-photo').disabled=!!vexBusy||vexAuthStatus==='loading';
+ document.getElementById('profile-email').textContent=email;
+ document.getElementById('profile-name').value=(u&&u.displayName)||local.name||'';
+ document.getElementById('profile-state-text').textContent=u?'Conta Google conectada':'Visitante';
+ const av=document.getElementById('profile-avatar');av.innerHTML=photo?'<img alt="Foto de perfil" src="'+photo+'">':(name.trim().charAt(0).toUpperCase()||'V');
+ const trigger=document.getElementById('profile-trigger');if(trigger)trigger.innerHTML=photo?'<img alt="Perfil" src="'+photo+'">':(name.trim().charAt(0).toUpperCase()||'V');
+ document.getElementById('google-login').classList.toggle('profile-hidden',!!u);
+ document.getElementById('profile-logout').classList.toggle('profile-hidden',!u);
+ document.getElementById('profile-save').textContent=u?'Salvar alterações':'Salvar neste aparelho';
 }
-function vexErrorMessage(e){
- return ({'auth/popup-closed-by-user':'Login cancelado.','auth/cancelled-popup-request':'Login cancelado.',
- 'auth/popup-blocked':'O navegador bloqueou a janela de login. Libere pop-ups e tente de novo.',
- 'auth/unauthorized-domain':'Este domínio não está autorizado no Firebase.',
- 'auth/network-request-failed':'Sem conexão. Verifique a internet.',
- 'auth/operation-not-allowed':'O login Google está desativado no Firebase.',
- 'auth/operation-not-supported-in-this-environment':'Este navegador não permite o login. Abra o VEX no Chrome ou Safari.',
- 'auth/web-storage-unsupported':'Ative cookies e armazenamento no navegador.',
- 'storage/unauthorized':'Sem permissão no Storage. Verifique as regras.',
- 'storage/retry-limit-exceeded':'O envio demorou demais.',
- 'storage/quota-exceeded':'Limite do Storage atingido.'})[e&&e.code]||('Não foi possível concluir ('+((e&&e.code)||'erro desconhecido')+').');
-}
-function resizeVexPhoto(file){return new Promise((resolve,reject)=>{
- const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{
-  const side=Math.min(img.width,img.height),size=Math.min(512,side),c=document.createElement('canvas');c.width=c.height=size;
-  const x=c.getContext('2d');x.fillStyle='#251541';x.fillRect(0,0,size,size);
-  x.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,size,size);resolve(c.toDataURL('image/jpeg',.85));
- };img.src=reader.result};reader.readAsDataURL(file)})}
-document.getElementById('profile-photo')?.addEventListener('change',async e=>{
- const input=e.target,file=input.files&&input.files[0];if(!file||vexBusy)return;input.value='';
- if(!VEX_PHOTO_TYPES.includes(file.type)){showVexToast('Use uma imagem JPG, PNG, WEBP ou GIF.');return}
- if(file.size>10*1024*1024){showVexToast('A imagem deve ter até 10 MB.');return}
- const user=vexAuthUser;vexBusy='photo';renderVexProfile();
- let data;try{data=await resizeVexPhoto(file)}catch(err){vexBusy='';renderVexProfile();showVexToast('Não foi possível ler essa imagem.');return}
- if(!user){const l=getLocalVexProfile();l.customPhoto=data;const ok=setLocalVexProfile(l);vexBusy='';renderVexProfile();if(ok)showVexToast('Foto salva somente neste aparelho.');return}
- vexPreview={uid:user.uid,data};renderVexProfile();showVexToast('Enviando sua foto…');
- try{await window.vexFirebase.uploadPhoto(user,data);setDevicePhoto(user.uid,'');showVexToast('Foto salva na sua conta!')}
- catch(err){console.error(err);const ok=setDevicePhoto(user.uid,data);showVexToast(vexErrorMessage(err)+(ok?' A foto NÃO foi para a nuvem; ficou só neste aparelho.':' A foto não foi salva.'))}
- finally{vexPreview=null;vexBusy='';renderVexProfile()}
+document.getElementById('profile-photo')?.addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!file.type.startsWith('image/')){showVexToast('Escolha um arquivo de imagem.');return;}
+ if(file.size>2*1024*1024){showVexToast('A imagem deve ter até 2 MB.');e.target.value='';return;}
+ const reader=new FileReader();reader.onload=()=>{const local=getLocalVexProfile();local.customPhoto=reader.result;setLocalVexProfile(local);renderVexProfile();showVexToast('Foto aplicada neste aparelho!');};reader.readAsDataURL(file);
 });
 async function saveVexProfile(){
- if(vexBusy)return;const name=document.getElementById('profile-name').value.trim();if(!name){showVexToast('Digite um nome para seu perfil.');return}
- if(!vexAuthUser){const l=getLocalVexProfile();l.name=name;const ok=setLocalVexProfile(l);renderVexProfile(true);if(ok)showVexToast('Perfil salvo neste aparelho!');return}
- vexBusy='save';renderVexProfile();let ok=false;
- try{await window.vexFirebase.updateName(name);ok=true;showVexToast('Perfil salvo!')}catch(e){console.error(e);showVexToast(vexErrorMessage(e))}
- finally{vexBusy='';renderVexProfile(ok)}
+ const name=document.getElementById('profile-name').value.trim();if(!name){showVexToast('Digite um nome para seu perfil.');return;}
+ const local=getLocalVexProfile();local.name=name;setLocalVexProfile(local);
+ if(vexAuthUser&&window.vexFirebaseUpdateProfile){try{await window.vexFirebaseUpdateProfile(name,null);vexAuthUser=window.vexFirebaseCurrentUser();}catch(e){showVexToast('Não foi possível atualizar a conta Google.');return;}}
+ renderVexProfile();showVexToast('Perfil salvo!');
 }
-async function resetVexPhoto(){
- if(vexBusy)return;document.getElementById('profile-photo').value='';
- if(!vexAuthUser){const l=getLocalVexProfile();delete l.customPhoto;setLocalVexProfile(l);renderVexProfile();showVexToast('Foto padrão restaurada.');return}
- const user=vexAuthUser;vexBusy='photo';renderVexProfile();
- try{await window.vexFirebase.restoreGooglePhoto(user);setDevicePhoto(user.uid,'');showVexToast('Foto do Google restaurada.')}
- catch(e){console.error(e);showVexToast(vexErrorMessage(e))}
- finally{vexBusy='';renderVexProfile()}
-}
-async function googleLogin(){
- if(vexBusy)return;if(!window.vexFirebase){showVexToast('O Firebase não carregou. Verifique a internet e atualize a página.');return}
- vexBusy='login';const attempt=window.vexFirebase.login();renderVexProfile();
- try{await attempt;showVexToast('Login Google realizado!')}catch(e){console.error(e);showVexToast(vexErrorMessage(e))}
- finally{vexBusy='';renderVexProfile(true)}
-}
-async function googleLogout(){
- if(vexBusy||!window.vexFirebase)return;vexBusy='logout';renderVexProfile();
- try{await window.vexFirebase.logout();showVexToast('✓ Você saiu da conta Google.')}catch(e){console.error(e);showVexToast('Não foi possível sair da conta.')}
- finally{vexBusy='';renderVexProfile(true)}
-}
-window.vexOnAuth=user=>{vexAuthUser=user;vexAuthStatus='ready';renderVexProfile(true)};
-window.vexOnAuthError=()=>{vexAuthStatus='error';renderVexProfile()};
+function resetVexPhoto(){const local=getLocalVexProfile();delete local.customPhoto;setLocalVexProfile(local);document.getElementById('profile-photo').value='';renderVexProfile();showVexToast('Foto padrão restaurada.');}
+async function googleLogin(){if(!window.vexFirebaseReady){showVexToast('Login Google ainda precisa da configuração Firebase do VEX.');document.getElementById('profile-note').textContent='Configuração necessária: criar projeto Firebase, ativar Authentication > Google, copiar o objeto firebaseConfig e substituir os campos de exemplo no final deste HTML. Depois, adicionar o domínio publicado em Authorized domains.';return;}try{await window.vexFirebaseLogin();vexAuthUser=window.vexFirebaseCurrentUser();renderVexProfile();showVexToast('Login Google realizado!');}catch(e){showVexToast('Não foi possível entrar: '+(e.code||'verifique a configuração'));}}
+async function googleLogout(){try{if(window.vexFirebaseReady)await window.vexFirebaseLogout();vexAuthUser=null;renderVexProfile();showVexToast('Você saiu da conta Google.');}catch(e){showVexToast('Não foi possível sair da conta.');}}
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfile()});
-renderVexProfile(true);
+renderVexProfile();
 </script>
 
 
 <script type="module">
-// Firebase Web SDK. Esta configuração é pública; a proteção vem das regras de segurança.
+// VEX: preencha com as credenciais WEB do seu projeto Firebase.
+// Não coloque senhas ou chaves privadas aqui. firebaseConfig web é identificador público do app.
+// COLE AQUI O firebaseConfig WEB copiado de Configurações do projeto > Seus apps > App da Web.
+ // Exemplo de campos: apiKey, authDomain, projectId, storageBucket, messagingSenderId e appId.
+ // A configuração web não é uma senha. Nunca coloque aqui service-account/private keys.
 const firebaseConfig={
  apiKey:"AIzaSyAjfORPp8ZYa-IjbDdvS_6jOwCo_I3sshg",
  authDomain:"vex12-f7905.firebaseapp.com",
@@ -435,29 +422,41 @@ const firebaseConfig={
  appId:"1:622553907594:web:5a274531cf56f4f34ec873",
  measurementId:"G-P3C9N57MZN"
 };
-const BASE='https://www.gstatic.com/firebasejs/10.14.1/';
-try{
- const [{initializeApp},A,S]=await Promise.all([import(BASE+'firebase-app.js'),import(BASE+'firebase-auth.js'),import(BASE+'firebase-storage.js')]);
- const app=initializeApp(firebaseConfig),auth=A.getAuth(app),storage=S.getStorage(app);
- storage.maxUploadRetryTime=20000;storage.maxOperationRetryTime=20000;
- auth.languageCode='pt-BR';
- const provider=new A.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
- await A.setPersistence(auth,A.browserLocalPersistence);
- const photoRef=uid=>S.ref(storage,'users/'+uid+'/profile/avatar.jpg');
- window.vexFirebase={
-  // Popup em todos os aparelhos: redirect exigiria configurar um proxy no domínio da Vercel.
-  login:()=>A.signInWithPopup(auth,provider),
-  logout:()=>A.signOut(auth),
-  updateName:displayName=>A.updateProfile(auth.currentUser,{displayName}),
-  uploadPhoto:async(user,dataUrl)=>{const r=photoRef(user.uid);await S.uploadString(r,dataUrl,'data_url',{contentType:'image/jpeg'});await A.updateProfile(user,{photoURL:await S.getDownloadURL(r)})},
-  restoreGooglePhoto:async user=>{
-   const google=user.providerData.find(p=>p.providerId==='google.com');
-   await A.updateProfile(user,{photoURL:(google&&google.photoURL)||null});
-   try{await S.deleteObject(photoRef(user.uid))}catch(e){console.warn('Foto antiga não removida do Storage',e.code)}
-  }
- };
- A.onAuthStateChanged(auth,window.vexOnAuth);
-}catch(error){console.error('VEX Firebase initialization error',error);window.vexOnAuthError()}
+const configured=!Object.values(firebaseConfig).some(v=>String(v).includes('COLE_')||String(v).includes('SEU-PROJETO'));
+if(configured){
+ try{
+  const [{initializeApp},{getAuth,GoogleAuthProvider,signInWithPopup,signInWithRedirect,getRedirectResult,signOut,onAuthStateChanged,updateProfile,setPersistence,browserLocalPersistence}]=await Promise.all([
+   import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
+   import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js')
+  ]);
+  const app=initializeApp(firebaseConfig),auth=getAuth(app),provider=new GoogleAuthProvider();
+  await setPersistence(auth,browserLocalPersistence);
+  window.vexFirebaseReady=true;
+  // Em celulares, redirecionamento tende a ser mais confiável que popup.
+  window.vexFirebaseLogin=async()=>{
+   if(window.matchMedia('(max-width: 760px)').matches){await signInWithRedirect(auth,provider);return null;}
+   return await signInWithPopup(auth,provider);
+  };
+  window.vexFirebaseFinishRedirect=()=>getRedirectResult(auth);
+  window.vexFirebaseLogout=()=>signOut(auth);
+  window.vexFirebaseCurrentUser=()=>auth.currentUser;
+  window.vexFirebaseUpdateProfile=async(displayName,photoURL)=>{if(!auth.currentUser)return;await updateProfile(auth.currentUser,{displayName,...(photoURL?{photoURL}:{})});};
+  onAuthStateChanged(auth,user=>{window.vexAuthUser=user;if(typeof renderVexProfile==='function'){vexAuthUser=user;renderVexProfile();}});
+  await getRedirectResult(auth);
+ }catch(error){console.error('VEX Firebase initialization error',error);window.vexFirebaseReady=false;}
+}else{window.vexFirebaseReady=false;}
+</script>
+
+
+<script>
+function vexOpenService(name,url){
+  if(!url || !/^https:\/\/(www\.)?([a-z0-9-]+\.)+[a-z]{2,}/i.test(url)){showVexToast('Link oficial indisponível.');return;}
+  window.open(url,'_blank','noopener,noreferrer');
+  showVexToast('Abrindo '+name+' em seu site oficial.');
+}
+function vexTvPlayerInfo(){
+  showVexToast('O player só reproduzirá fontes oficiais com permissão de incorporação.');
+}
 </script>
 
 </body></html>
