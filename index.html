@@ -171,6 +171,28 @@ body[data-vex-text-size="xlarge"]{font-size:1.1em}
 @media(max-width:650px){.vex-color{min-width:75px;padding:6px 8px!important}.vex-color.active:after{content:"OK"}}
 </style>
 
+
+<style id="vex-channel-styles">
+.vex-channel-card{cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+.vex-channel-card:hover,.vex-channel-card:focus-visible{transform:translateY(-3px);border-color:var(--vex-accent);box-shadow:0 10px 28px rgba(var(--vex-accent-rgb),.2);outline:none}
+.vex-channel-art{height:190px;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;font-weight:950;letter-spacing:1px;text-shadow:0 3px 14px #0008}
+.vex-channel-art span{font-size:clamp(25px,4vw,38px);line-height:1}
+.vex-channel-art small{font-size:10px;letter-spacing:4px}
+.vex-channel-hbo{background:radial-gradient(circle at 50% 25%,#5e79bf,#171d43 65%,#090d20)}
+.vex-channel-disney{background:radial-gradient(circle at 50% 20%,#456fbd,#17295b 58%,#080d20);font-family:Georgia,serif}
+.vex-channel-disney span{font-style:italic}
+.vex-channel-player{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:14px;background:#05030bf2;backdrop-filter:blur(14px)}
+.vex-channel-player.open{display:flex}
+.vex-channel-player-card{width:min(1050px,100%);border:1px solid #ffffff30;border-radius:20px;padding:14px;background:linear-gradient(145deg,#25183f,#0c1025);box-shadow:0 25px 90px #000b}
+.vex-channel-player-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.vex-channel-player-head h2{font-size:18px;margin:0}
+.vex-channel-frame-wrap{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.vex-channel-frame-wrap iframe{width:100%;height:100%;border:0;display:block}
+.vex-channel-player-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:#c9bddf}
+.vex-channel-player-foot a{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid #b65cff88;border-radius:10px;background:#8b4bd52b;color:#f0d8ff;text-decoration:none;font-weight:700}
+@media(max-width:560px){.vex-channel-art{height:145px}.vex-channel-player{padding:7px}.vex-channel-player-card{padding:9px;border-radius:14px}.vex-channel-player-head h2{font-size:15px}.vex-channel-frame-wrap{aspect-ratio:16/9}}
+</style>
+
 </head>
 <body>
 
@@ -344,7 +366,7 @@ function setDeviceMode(mode,button){
   </aside>
  </div>
 </div>
-<nav class="bottom-nav"><button title="Filmes" onclick="vexNav('Filmes')">▣</button><button title="Séries" onclick="vexNav('Séries')">▻</button><button class="home" title="VEX" onclick="vexNav('Inicio')">V</button><button title="Canais" onclick="openInfo('Canais','Ainda não há canais disponíveis no VEX.')">◉</button><button title="Minha lista" onclick="openVexPage('list')">♡</button></nav>
+<nav class="bottom-nav"><button title="Filmes" onclick="vexNav('Filmes')">▣</button><button title="Séries" onclick="vexNav('Séries')">▻</button><button class="home" title="VEX" onclick="vexNav('Inicio')">V</button><button title="Canais" onclick="openVexPage('channels')">◉</button><button title="Minha lista" onclick="openVexPage('list')">♡</button></nav>
 <section class="vex-library-overlay" id="vex-library" aria-label="Biblioteca VEX">
  <div class="vex-library-card"><header><div><span class="vex-eyebrow">VEX LIBRARY</span><h2 id="vex-library-title">Minha lista</h2><p id="vex-library-sub">Seus títulos salvos em um só lugar</p></div><button class="vex-close" onclick="closeVexPage()" aria-label="Fechar">×</button></header>
   <nav class="vex-library-tabs"><button onclick="openVexPage('films')">Filmes</button><button onclick="openVexPage('series')">Séries</button><button onclick="openVexPage('channels')">Canais de TV</button><button onclick="openVexPage('list')">Minha lista</button><button onclick="openVexPage('history')">Histórico</button></nav>
@@ -388,7 +410,10 @@ function renderVexContinue(){const section=[...document.querySelectorAll('.secti
 function escapeVex(v){return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toggleVexFavorite(id,btn){let a=vexRead(VEX_STORE.favorites,[]);const i=a.findIndex(x=>x.id===String(id));if(i>=0)a.splice(i,1);else a.push({id:String(id),title:VEX_NAMES[id]||'Título VEX',poster:vexPosterFor(id)});vexWrite(VEX_STORE.favorites,a);if(btn){btn.classList.toggle('saved',i<0);btn.textContent=i<0?'♥':'♡';btn.title=i<0?'Remover da Minha lista':'Adicionar à Minha lista'}showVexToast(i<0?'Adicionado à Minha lista':'Removido da Minha lista')}
 function setupVexFavorites(){document.querySelectorAll('#movie-list .movie').forEach(card=>{const m=(card.getAttribute('onclick')||'').match(/playMovie\('([^']+)'\)/);if(!m||card.querySelector('.vex-fav-btn'))return;const id=m[1],saved=vexRead(VEX_STORE.favorites,[]).some(x=>x.id===id);const b=document.createElement('button');b.className='vex-fav-btn'+(saved?' saved':'');b.textContent=saved?'♥':'♡';b.title=saved?'Remover da Minha lista':'Adicionar à Minha lista';b.onclick=e=>{e.stopPropagation();toggleVexFavorite(id,b)};card.querySelector('.poster')?.appendChild(b)})}
-function openVexPage(page){const overlay=document.getElementById('vex-library'),title=document.getElementById('vex-library-title'),sub=document.getElementById('vex-library-sub'),content=document.getElementById('vex-library-content');const labels={list:['Minha lista','Seus títulos salvos em um só lugar'],history:['Histórico','Continue de onde você parou'],films:['Filmes','Explore o catálogo de filmes'],series:['Séries','Área exclusiva para séries'],channels:['Canais de TV','Área exclusiva para canais e transmissões']};title.textContent=labels[page][0];sub.textContent=labels[page][1];let data=[];if(page==='list')data=vexRead(VEX_STORE.favorites,[]);if(page==='history')data=vexRead(VEX_STORE.history,[]);if(page==='films')data=[...document.querySelectorAll('#movie-list .movie')].map(c=>{const m=(c.getAttribute('onclick')||'').match(/playMovie\('([^']+)'\)/);return m?{id:m[1],title:VEX_NAMES[m[1]]||c.querySelector('b')?.textContent,poster:c.querySelector('img')?.src}:null}).filter(Boolean);if(data.length)content.innerHTML=data.map(x=>`<article class="vex-lib-item" onclick="playMovie('${String(x.id).replace(/[^\w-]/g,'')}');closeVexPage()">${x.poster?`<img src="${x.poster}" alt="">`:'<div class="vex-lib-art">VEX</div>'}<b>${escapeVex(x.title)}</b><small>${page==='history'?'Assistido recentemente':page==='list'?'Salvo na sua lista':'Filme'}</small></article>`).join('');else{const msg=page==='series'?'As séries terão uma seção própria aqui.':page==='channels'?'Os canais de TV ficarão organizados nesta área.':page==='films'?'Os filmes aparecerão aqui quando forem adicionados ao catálogo.':page==='list'?'Toque no coração de um filme para salvá-lo aqui.':'Quando você abrir um título, ele aparecerá aqui para continuar depois.';content.innerHTML=`<div class="vex-empty-state"><strong>${page==='list'?'Sua lista está vazia':page==='history'?'Seu histórico está vazio':labels[page][0]}</strong>${msg}</div>`}overlay.classList.add('open')}
+function openVexPage(page){const overlay=document.getElementById('vex-library'),title=document.getElementById('vex-library-title'),sub=document.getElementById('vex-library-sub'),content=document.getElementById('vex-library-content');const labels={list:['Minha lista','Seus títulos salvos em um só lugar'],history:['Histórico','Continue de onde você parou'],films:['Filmes','Explore o catálogo de filmes'],series:['Séries','Área exclusiva para séries'],channels:['Canais de TV','Canais adicionados ao VEX']};title.textContent=labels[page][0];sub.textContent=labels[page][1];if(page==='channels'){content.innerHTML=`<article class="vex-lib-item vex-channel-card" role="button" tabindex="0" onclick="openVexChannel('hbo-plus')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVexChannel('hbo-plus')}"><div class="vex-channel-art vex-channel-hbo"><span>HBO</span><small>PLUS</small></div><b>HBO Plus</b><small>Canal de TV · Fonte externa</small></article><article class="vex-lib-item vex-channel-card" role="button" tabindex="0" onclick="openVexChannel('disney-4')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVexChannel('disney-4')}"><div class="vex-channel-art vex-channel-disney"><span>Disney</span><small>CHANNEL</small></div><b>Disney</b><small>Canal de TV · Fonte externa</small></article>`;overlay.classList.add('open');return}let data=[];if(page==='list')data=vexRead(VEX_STORE.favorites,[]);if(page==='history')data=vexRead(VEX_STORE.history,[]);if(page==='films')data=[...document.querySelectorAll('#movie-list .movie')].map(c=>{const m=(c.getAttribute('onclick')||'').match(/playMovie\('([^']+)'\)/);return m?{id:m[1],title:VEX_NAMES[m[1]]||c.querySelector('b')?.textContent,poster:c.querySelector('img')?.src}:null}).filter(Boolean);if(data.length)content.innerHTML=data.map(x=>`<article class="vex-lib-item" onclick="playMovie('${String(x.id).replace(/[^\w-]/g,'')}');closeVexPage()">${x.poster?`<img src="${x.poster}" alt="">`:'<div class="vex-lib-art">VEX</div>'}<b>${escapeVex(x.title)}</b><small>${page==='history'?'Assistido recentemente':page==='list'?'Salvo na sua lista':'Filme'}</small></article>`).join('');else{const msg=page==='series'?'As séries terão uma seção própria aqui.':page==='films'?'Os filmes aparecerão aqui quando forem adicionados ao catálogo.':page==='list'?'Toque no coração de um filme para salvá-lo aqui.':'Quando você abrir um título, ele aparecerá aqui para continuar depois.';content.innerHTML=`<div class="vex-empty-state"><strong>${page==='list'?'Sua lista está vazia':page==='history'?'Seu histórico está vazio':labels[page][0]}</strong>${msg}</div>`}overlay.classList.add('open')}
+const VEX_CHANNELS={'hbo-plus':{title:'HBO Plus',url:'https://streambetter.me/canal/hbo-plus/'},'disney-4':{title:'Disney',url:'https://streambetter.me/canal/disney-4/'}};
+function openVexChannel(id){const channel=VEX_CHANNELS[id];if(!channel)return;const overlay=document.getElementById('vex-channel-player'),frame=document.getElementById('vex-channel-frame');document.getElementById('vex-channel-title').textContent=channel.title;document.getElementById('vex-channel-external').href=channel.url;frame.src=channel.url;overlay.classList.add('open')}
+function closeVexChannel(){const overlay=document.getElementById('vex-channel-player'),frame=document.getElementById('vex-channel-frame');overlay.classList.remove('open');frame.src='about:blank'}
 function closeVexPage(){document.getElementById('vex-library').classList.remove('open')}
 const VEX_DEFAULTS={theme:'purple',mode:'dark',language:'pt-BR',subtitles:'on',subtitleSize:'medium',autoplay:false,autoNext:true,quality:'auto',volume:80,notifications:true,personalized:false,reduceMotion:false,dataSaver:false,rememberHistory:true,showClock:true,compactCards:false,confirmClear:true,showContinue:true,rememberLastSection:true};
 function getVexSettings(){return {...VEX_DEFAULTS,...vexRead(VEX_STORE.settings,{})}}
@@ -635,5 +660,14 @@ try{
   window.vexDoomsdayTimer = setInterval(updateCountdown, 1000);
 })();
 </script>
+
+
+<section class="vex-channel-player" id="vex-channel-player" role="dialog" aria-modal="true" aria-labelledby="vex-channel-title" onclick="if(event.target===this)closeVexChannel()">
+ <div class="vex-channel-player-card">
+  <header class="vex-channel-player-head"><h2 id="vex-channel-title">Canal VEX</h2><button class="vex-close" type="button" onclick="closeVexChannel()" aria-label="Fechar player">×</button></header>
+  <div class="vex-channel-frame-wrap"><iframe id="vex-channel-frame" src="about:blank" title="Player de canal de TV" allow="autoplay *; encrypted-media *; picture-in-picture *; fullscreen *; clipboard-write *; accelerometer *; gyroscope *" allowfullscreen loading="lazy"></iframe></div>
+  <div class="vex-channel-player-foot"><span>Se a verificação não concluir no player, abra a fonte diretamente no navegador.</span><a id="vex-channel-external" href="https://streambetter.me/" target="_blank" rel="noopener noreferrer">Abrir no navegador</a></div>
+ </div>
+</section>
 
 </body></html>
