@@ -193,6 +193,176 @@ body[data-vex-text-size="xlarge"]{font-size:1.1em}
 @media(max-width:560px){.vex-channel-art{height:145px}.vex-channel-player{padding:7px}.vex-channel-player-card{padding:9px;border-radius:14px}.vex-channel-player-head h2{font-size:15px}.vex-channel-frame-wrap{aspect-ratio:16/9}}
 </style>
 
+
+<style id="vex-week1-polish">
+/* Semana 1 — acabamento visual, navegação e acessibilidade */
+:root{
+  --vex-glow:rgba(var(--vex-accent-rgb,182,92,255),.22);
+  --vex-line:rgba(255,255,255,.10);
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{ -webkit-tap-highlight-color:transparent; }
+body.vex-overlay-open{overflow:hidden}
+button,a,input,select{font-family:inherit}
+button{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--vex-accent,#b65cff)!important;
+  outline-offset:3px;
+}
+.device-switcher button{
+  transition:transform .2s ease,background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.device-switcher button.active{
+  border-color:var(--vex-accent,#b65cff)!important;
+  background:linear-gradient(145deg,var(--vex-glow),rgba(255,255,255,.06))!important;
+  box-shadow:0 0 0 3px var(--vex-glow),0 8px 26px rgba(0,0,0,.22);
+}
+header .tabs{scrollbar-width:none}
+header .tabs::-webkit-scrollbar,.recommendations::-webkit-scrollbar{display:none}
+.search-wrap{position:relative;display:flex;align-items:center;gap:8px}
+.search-wrap #search{min-width:0;padding-right:42px!important;transition:border-color .2s,box-shadow .2s}
+.search-wrap #search:focus{
+  border-color:var(--vex-accent,#b65cff)!important;
+  box-shadow:0 0 0 3px var(--vex-glow);
+}
+.vex-search-clear{
+  position:absolute;right:8px;top:calc(50% + 7px);transform:translateY(-50%);
+  width:29px;height:29px;border:0;border-radius:50%;
+  background:rgba(255,255,255,.10);color:#fff;font-size:18px;
+  display:none;align-items:center;justify-content:center;cursor:pointer;
+}
+.vex-search-clear.visible{display:flex}
+.movie{transition:transform .22s ease,filter .22s ease}
+.movie:focus-within,.movie:hover{filter:brightness(1.08)}
+.movie .poster{overflow:hidden}
+.movie .poster img{transition:transform .35s ease,filter .35s ease}
+.movie:hover .poster img{transform:scale(1.045)}
+.vex-fav-btn{backdrop-filter:blur(10px);transition:transform .18s,background .18s}
+.vex-fav-btn:active,.profile-btn:active,.vex-tool:active{transform:scale(.97)}
+.section-title{scroll-margin-top:90px}
+.vex-library-card,.vex-settings-card,.profile-card,.modal-card{
+  max-height:min(92dvh,900px);
+  overscroll-behavior:contain;
+}
+.vex-library-overlay,.vex-settings-overlay,.profile-overlay,.modal{
+  overscroll-behavior:contain;
+}
+.vex-empty{
+  padding:20px;border:1px dashed var(--vex-line);border-radius:16px;
+  color:#c8bddb;text-align:center;background:rgba(255,255,255,.025);
+}
+.vex-toast{z-index:150}
+.bottom-nav{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+@media(hover:none){
+  .movie:hover{transform:none}
+  .movie:hover .poster img{transform:none}
+}
+@media(max-width:650px){
+  html{scroll-padding-top:72px}
+  .search-wrap #search{font-size:13px!important;min-height:42px}
+  .vex-search-clear{top:50%}
+  .vex-library-card,.vex-settings-card,.profile-card,.modal-card{
+    max-height:calc(100dvh - 16px);
+  }
+  .vex-library-overlay,.vex-settings-overlay,.profile-overlay{padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;animation-duration:.01ms!important;
+    animation-iteration-count:1!important;transition-duration:.01ms!important;
+  }
+}
+</style>
+
+
+<style id="vex-week1-final-polish">
+:root{color-scheme:dark;--vex-focus:var(--vex-accent,#b65cff)}
+::selection{background:rgba(182,92,255,.35);color:#fff}
+body{min-height:100vh;min-height:100dvh}
+img{max-width:100%}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.55}
+.topbar{isolation:isolate}
+.topbar .tabs button{white-space:nowrap}
+.topbar .tabs button:not(.active){opacity:.78}
+.topbar .tabs button.active{color:#fff;text-shadow:0 0 18px var(--vex-glow)}
+.movie img{background:linear-gradient(135deg,#21143b,#100b20)}
+.movie .poster{isolation:isolate}
+.movie .poster::after{pointer-events:none}
+.vex-week1-progress{
+ position:fixed;inset:0 auto auto 0;width:100%;height:3px;z-index:9999;
+ background:transparent;pointer-events:none
+}
+.vex-week1-progress>i{
+ display:block;width:0;height:100%;
+ background:linear-gradient(90deg,#8b5cf6,#e45dff,#45d8ff);
+ box-shadow:0 0 12px rgba(190,100,255,.65);transition:width .08s linear
+}
+.vex-week1-top{
+ position:fixed;right:18px;bottom:calc(82px + env(safe-area-inset-bottom));
+ z-index:120;width:44px;height:44px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.18);color:#fff;
+ background:rgba(26,17,47,.88);backdrop-filter:blur(14px);
+ box-shadow:0 8px 28px rgba(0,0,0,.35);
+ display:grid;place-items:center;font-size:20px;
+ opacity:0;visibility:hidden;transform:translateY(10px);
+ transition:opacity .2s,transform .2s,visibility .2s,border-color .2s
+}
+.vex-week1-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+.vex-week1-top:focus-visible{outline:2px solid var(--vex-focus);outline-offset:3px}
+.vex-week1-toast{
+ position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));
+ transform:translate(-50%,12px);z-index:10000;
+ max-width:min(90vw,420px);padding:11px 16px;border-radius:14px;
+ color:#fff;background:rgba(25,17,43,.96);border:1px solid rgba(255,255,255,.14);
+ box-shadow:0 12px 36px rgba(0,0,0,.4);font-size:13px;text-align:center;
+ opacity:0;visibility:hidden;transition:.2s;pointer-events:none
+}
+.vex-week1-toast.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.vex-week1-net{
+ position:fixed;top:12px;left:50%;transform:translate(-50%,-12px);
+ z-index:10001;padding:8px 13px;border-radius:999px;font-size:12px;
+ color:#fff;background:#8b2635;border:1px solid rgba(255,255,255,.2);
+ opacity:0;visibility:hidden;transition:.2s;pointer-events:none
+}
+.vex-week1-net.visible{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.movie:focus-visible{outline:2px solid var(--vex-focus);outline-offset:4px;border-radius:12px}
+@media(min-width:900px){
+ .vex-week1-top{bottom:28px}
+ .vex-week1-toast{bottom:28px}
+}
+@media(max-width:650px){
+ .vex-week1-top{right:13px;width:40px;height:40px}
+ .vex-week1-progress{height:2px}
+}
+</style>
+
+
+<style id="vex-week1-accessibility-finish">
+/* Finalização da Semana 1: navegação assistiva e ergonomia */
+.vex-skip-link{
+ position:fixed;left:12px;top:10px;z-index:20000;
+ padding:11px 15px;border-radius:12px;
+ color:#fff;background:#281642;border:2px solid #d9a4ff;
+ font-weight:800;font-size:13px;text-decoration:none;
+ transform:translateY(-160%);transition:transform .18s ease;
+ box-shadow:0 8px 28px rgba(0,0,0,.4)
+}
+.vex-skip-link:focus{transform:translateY(0);outline:3px solid #fff;outline-offset:3px}
+#main-content:focus{outline:none}
+#main-content:focus-visible{outline:2px solid var(--vex-focus,#c58aff);outline-offset:5px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+ scroll-margin-block:90px
+}
+@media(prefers-contrast:more){
+ button,a,input,select,textarea{outline-offset:3px}
+ .movie,.vex-tool,.vex-channel-card{border-color:rgba(255,255,255,.42)}
+}
+@media(max-width:760px){
+ .vex-skip-link{left:8px;top:8px}
+}
+</style>
+
 </head>
 <body>
 
@@ -291,7 +461,7 @@ function setDeviceMode(mode,button){
   <button class="active" title="Início">⌂</button><button title="Buscar" onclick="document.getElementById('search').focus()">⌕</button><button title="Minha lista" onclick="openVexPage('list')">▤</button><button title="Histórico" onclick="openInfo('Histórico','Continue de onde você parou.')">◷</button><button title="Perfil" onclick="openProfile()">♙</button><button title="Configurações" onclick="openVexSettings()">⚙</button>
  </nav>
  <div class="content">
-  <main class="main-panel">
+  <main class="main-panel" id="main-content" tabindex="-1">
    <header class="topbar">
     <div class="mini-brand"><span class="mini-mark">V</span><span>VEX</span></div>
     <nav class="tabs"><button class="active" onclick="filterTab(this,'Filmes')">Filmes</button><button onclick="filterTab(this,'Séries')">Séries</button><button onclick="filterTab(this,'Canais')">Canais de TV</button><button onclick="filterTab(this,'Animes')">Animes</button><button onclick="filterTab(this,'Infantil')">Infantil</button></nav>
@@ -375,7 +545,7 @@ function setDeviceMode(mode,button){
 </section>
 <section class="vex-settings-overlay" id="vex-settings" aria-label="Configurações do VEX">
  <div class="vex-settings-card"><header><div><span class="vex-eyebrow">PERSONALIZE SUA EXPERIÊNCIA</span><h2>Configurações</h2><p>Deixe o VEX com a sua cara</p></div><button class="vex-close" onclick="closeVexSettings()" aria-label="Fechar">×</button></header>
-  <div class="vex-settings-layout"><nav class="vex-settings-nav"><button class="selected" onclick="showSettingsGroup('appearance',this)">Aparência</button><button onclick="showSettingsGroup('playback',this)">Reprodução</button><button onclick="showSettingsGroup('language',this)">Idioma e legendas</button><button onclick="showSettingsGroup('privacy',this)">Privacidade</button><button onclick="showSettingsGroup('accessibility',this)">Acessibilidade</button><button onclick="showSettingsGroup('storage',this)">Dados e armazenamento</button><button onclick="showSettingsGroup('account',this)">Conta e aplicativo</button><button onclick="showSettingsGroup('interface',this)">Interface e navegação</button><button onclick="showSettingsGroup('backup',this)">Backup e diagnóstico</button><button onclick="showSettingsGroup('tmdb',this)">TMDB · API</button></nav><div class="vex-settings-content" id="vex-settings-content"></div></div>
+  <div class="vex-settings-layout"><nav class="vex-settings-nav"><button class="selected" onclick="showSettingsGroup('appearance',this)">Aparência</button><button onclick="showSettingsGroup('playback',this)">Reprodução</button><button onclick="showSettingsGroup('language',this)">Idioma e legendas</button><button onclick="showSettingsGroup('privacy',this)">Privacidade</button><button onclick="showSettingsGroup('accessibility',this)">Acessibilidade</button><button onclick="showSettingsGroup('storage',this)">Dados e armazenamento</button><button onclick="showSettingsGroup('account',this)">Conta e aplicativo</button><button onclick="showSettingsGroup('interface',this)">Interface e navegação</button><button onclick="showSettingsGroup('backup',this)">Backup e diagnóstico</button></nav><div class="vex-settings-content" id="vex-settings-content"></div></div>
  </div>
 </section>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-card"><div class="modal-head"><h2 id="modal-title">Assistir</h2><button class="close" onclick="closeModal()">×</button></div><div id="modal-copy" style="font-size:12px;color:#ded5f5">Escolha um servidor para reproduzir.</div><div class="servers"><button class="active" onclick="setServer(this,'Embed')">EMBED · Principal</button><button onclick="setServer(this,'MDB')">MDB · Alternativo</button></div><div class="player" id="player"><div style="height:100%;display:grid;place-items:center;color:#cfc2ed;font-size:12px">Selecione um título para carregar o player</div></div><div style="font-size:10px;color:#cfc2ed;margin-top:9px" id="server-status">Servidor selecionado: Embed</div></div></div>
@@ -422,14 +592,7 @@ function applyVexSettings(){const s=getVexSettings(),colors={purple:['#b65cff','
 function settingRow(label,desc,control){return `<div class="vex-setting-row"><div><strong>${label}</strong><small>${desc}</small></div>${control}</div>`}
 function selectSetting(key,opts){const s=getVexSettings();return `<select onchange="saveVexSetting('${key}',this.value)">${opts.map(([v,l])=>`<option value="${v}" ${s[key]===v?'selected':''}>${l}</option>`).join('')}</select>`}
 function checkSetting(key,label,desc){const s=getVexSettings();return settingRow(label,desc,`<input type="checkbox" ${s[key]?'checked':''} onchange="saveVexSetting('${key}',this.checked)">`)}
-function showSettingsGroup(group,btn){document.querySelectorAll('.vex-settings-nav button').forEach(x=>x.classList.remove('selected'));if(btn)btn.classList.add('selected');const s=getVexSettings(),el=document.getElementById('vex-settings-content');let h='';if(group==='appearance'){const palette=[['purple','#b65cff','Roxo'],['blue','#399dff','Azul'],['red','#ff526d','Vermelho'],['green','#35c98b','Verde'],['pink','#ef65c8','Rosa'],['orange','#ff9b45','Laranja'],['cyan','#35d5df','Ciano']];h=`<div class="vex-setting-section"><h3>Aparência do VEX</h3><p>Escolha as cores e o estilo da interface.</p><b style="font-size:12px">Cor principal</b><div class="vex-colors">${palette.map(([k,c,n])=>`<button type="button" class="vex-color ${s.theme===k?'active':''}" style="--swatch:${c}" aria-pressed="${s.theme===k}" onclick="saveVexSetting('theme','${k}');showSettingsGroup('appearance',document.querySelector('.vex-settings-nav button'))"><span class="vex-color-dot"></span><span>${n}</span></button>`).join('')}</div>${settingRow('Modo de exibição','Escolha o tema visual',selectSetting('mode',[['dark','Escuro'],['light','Claro'],['system','Automático']]))}${settingRow('Densidade da interface','Espaçamento dos cards',selectSetting('density',[['comfortable','Confortável'],['compact','Compacto']]))}</div>`}else if(group==='playback'){h=`<div class="vex-setting-section"><h3>Reprodução</h3><p>Configure como os vídeos devem iniciar e continuar.</p>${checkSetting('autoplay','Reprodução automática','Iniciar o vídeo automaticamente quando possível')}${checkSetting('autoNext','Próximo episódio automático','Avançar para o próximo episódio quando disponível')}${settingRow('Qualidade preferida','A qualidade pode depender do servidor',selectSetting('quality',[['auto','Automática'],['1080','Full HD · 1080p'],['720','HD · 720p'],['480','Economia · 480p']]))}${settingRow('Volume padrão','Volume inicial do player',`<input type="range" min="0" max="100" value="${s.volume}" oninput="saveVexSetting('volume',Number(this.value))">`)}</div>`}else if(group==='language'){h=`<div class="vex-setting-section"><h3>Idioma e legendas</h3><p>Preferências de idioma para a interface e reprodução.</p>${settingRow('Idioma da interface','Idioma dos menus do VEX',selectSetting('language',[['pt-BR','Português (Brasil)'],['en','English'],['es','Español']]))}${settingRow('Legendas','Preferência de legendas',selectSetting('subtitles',[['on','Ativadas quando disponíveis'],['off','Desativadas'],['forced','Somente forçadas']]))}${settingRow('Tamanho das legendas','Ajuste de leitura',selectSetting('subtitleSize',[['small','Pequeno'],['medium','Médio'],['large','Grande']]))}</div>`}else if(group==='privacy'){h=`<div class="vex-setting-section"><h3>Privacidade e atividade</h3><p>Controle o que fica salvo neste aparelho.</p>${checkSetting('rememberHistory','Salvar histórico','Guardar os títulos abertos neste dispositivo')}${checkSetting('personalized','Personalização local','Usar suas preferências para organizar a experiência')}${checkSetting('notifications','Notificações','Permitir avisos dentro da interface VEX')}</div>`}else if(group==='accessibility'){h=`<div class="vex-setting-section"><h3>Acessibilidade</h3><p>Opções para deixar a navegação mais confortável.</p>${checkSetting('reduceMotion','Reduzir animações','Diminuir movimentos e transições da interface')}${settingRow('Tamanho do texto','Ajuste visual geral',selectSetting('textSize',[['normal','Normal'],['large','Grande'],['xlarge','Muito grande']]))}${checkSetting('highContrast','Maior contraste','Realçar bordas e textos da interface')}</div>`}else if(group==='storage'){h=`<div class="vex-setting-section"><h3>Dados e armazenamento</h3><p>Gerencie dados guardados localmente pelo VEX.</p>${checkSetting('dataSaver','Economia de dados','Preferir configurações mais leves quando disponíveis')}${settingRow('Histórico salvo',`${vexRead(VEX_STORE.history,[]).length} título(s)`, `<button onclick="clearVexHistory()">Limpar histórico</button>`)}${settingRow('Minha lista',`${vexRead(VEX_STORE.favorites,[]).length} título(s) salvo(s)`, `<button onclick="clearVexFavorites()">Limpar lista</button>`)}</div>`}else if(group==='interface'){h=`<div class="vex-setting-section"><h3>Interface e navegação</h3><p>Ajustes extras para organizar sua experiência sem mudar o visual principal.</p>${checkSetting('showClock','Mostrar relógio','Exibir ou ocultar o relógio do cabeçalho')}${checkSetting('compactCards','Cards compactos','Deixar os cards um pouco mais compactos')}${checkSetting('showContinue','Mostrar Continuar assistindo','Preferência para a área de reprodução recente')}${checkSetting('rememberLastSection','Lembrar última seção','Guardar esta preferência neste aparelho')}${checkSetting('confirmClear','Confirmar ações de limpeza','Pedir confirmação antes de apagar histórico ou favoritos')}</div>`}else if(group==='tmdb'){const saved=localStorage.getItem('vex-tmdb-key')||'';h=`<div class="vex-setting-section"><h3>TMDB · Conexão da API</h3><p>Conecte o catálogo de filmes do VEX à base de dados do The Movie Database.</p><div style="padding:13px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08;margin:12px 0 16px"><label for="vex-tmdb-key" style="display:block;font-size:12px;font-weight:700;margin-bottom:8px">Chave API v3</label><input id="vex-tmdb-key" type="password" autocomplete="off" placeholder="Cole sua chave da TMDB aqui" value="${saved.replace(/&/g,'&amp;').replace(/\"/g,'&quot;').replace(/</g,'&lt;')}" style="box-sizing:border-box;width:100%;padding:12px;border-radius:9px;border:1px solid #ffffff35;background:#17132a;color:#fff;font-size:12px"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button onclick="saveVexTmdbKey()" style="padding:10px 14px;border-radius:9px;background:var(--vex-accent);color:#fff;border:0">Salvar chave</button><button onclick="testVexTmdb()" style="padding:10px 14px;border-radius:9px;background:#ffffff15;color:#fff;border:1px solid #ffffff30">Testar conexão</button><button onclick="removeVexTmdbKey()" style="padding:10px 14px;border-radius:9px;background:#ffffff0b;color:#ff9aa5;border:1px solid #ff6b7a55">Apagar</button></div><small id="vex-tmdb-status" style="display:block;margin-top:10px;color:#c8bddf">${saved?'Chave salva neste navegador.':'Nenhuma chave configurada.'}</small></div><h3 style="margin-top:20px">Pesquisar no catálogo TMDB</h3><p>Faça uma busca para conferir os dados retornados pela API.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><input id="vex-tmdb-query" type="text" placeholder="Ex.: Godzilla, Vingadores..." style="flex:1;min-width:150px;padding:11px;border-radius:9px;border:1px solid #ffffff35;background:#17132a;color:#fff"><button onclick="searchVexTmdb()" style="padding:10px 14px;border-radius:9px;background:var(--vex-accent);color:#fff;border:0">Buscar</button></div><div id="vex-tmdb-results" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;margin-top:14px"></div><p style="font-size:10px;color:#bdb3d8;margin-top:16px">A chave salva aqui fica somente neste navegador. Para disponibilizar a conexão automaticamente a todos os visitantes, ela teria de ser incluída no HTML público e ficará visível no código-fonte.</p></div>`}else if(group==='backup'){h=`<div class="vex-setting-section"><h3>Backup e diagnóstico</h3><p>Faça uma cópia das suas preferências ou confira os dados locais do VEX.</p>${settingRow('Exportar configurações','Salvar uma cópia das preferências em JSON',`<button onclick="downloadVexSettings()">Exportar backup</button>`)}${settingRow('Importar configurações','Restaurar preferências de um backup JSON',`<input type="file" accept="application/json,.json" onchange="importVexSettings(this.files[0]);this.value=''">`)}${settingRow('Itens na Minha lista',String(vexRead(VEX_STORE.favorites,[]).length)+' título(s)','<span>Armazenamento local</span>')}${settingRow('Itens no histórico',String(vexRead(VEX_STORE.history,[]).length)+' título(s)','<span>Armazenamento local</span>')}${settingRow('Armazenamento','Os dados desta versão ficam neste navegador/aparelho.','<span>Local</span>')}</div>`}else{h=`<div class="vex-setting-section"><h3>Conta e aplicativo</h3><p>Informações e ações do VEX.</p>${settingRow('Conta','Gerencie seu perfil VEX',`<button onclick="closeVexSettings();openProfile()">Abrir perfil</button>`)}${settingRow('Versão','VEX Streaming · Interface personalizada','<span style="font-size:11px;color:#bdb3d8">VEX Web</span>')}${settingRow('Preferências','Restaurar as configurações iniciais',`<button onclick="resetVexSettings()">Restaurar padrão</button>`)}</div>`}el.innerHTML=h}
-
-function getVexTmdbKey(){return (localStorage.getItem('vex-tmdb-key')||'').trim()}
-function saveVexTmdbKey(){const input=document.getElementById('vex-tmdb-key');const key=(input?.value||'').trim();const status=document.getElementById('vex-tmdb-status');if(!key){if(status)status.textContent='Cole uma chave válida antes de salvar.';return}localStorage.setItem('vex-tmdb-key',key);if(status)status.textContent='Chave salva neste navegador. Toque em “Testar conexão”.';showVexToast('Chave TMDB salva neste navegador.')}
-function removeVexTmdbKey(){localStorage.removeItem('vex-tmdb-key');const input=document.getElementById('vex-tmdb-key'),status=document.getElementById('vex-tmdb-status');if(input)input.value='';if(status)status.textContent='Chave removida deste navegador.';showVexToast('Chave TMDB removida.')}
-async function testVexTmdb(){const key=(document.getElementById('vex-tmdb-key')?.value||getVexTmdbKey()).trim();const status=document.getElementById('vex-tmdb-status');if(!key){if(status)status.textContent='Cole e salve sua chave antes de testar.';return}if(status)status.textContent='Testando conexão com a TMDB...';try{const r=await fetch('https://api.themoviedb.org/3/configuration?api_key='+encodeURIComponent(key));const data=await r.json();if(!r.ok)throw new Error(data.status_message||'A TMDB recusou a chave.');localStorage.setItem('vex-tmdb-key',key);if(status)status.textContent='✓ Conectado à TMDB! A API respondeu corretamente.';showVexToast('Conexão com a TMDB confirmada!')}catch(e){if(status)status.textContent='Não foi possível conectar: '+(e.message||'verifique a chave e a internet');}}
-async function searchVexTmdb(){const key=getVexTmdbKey(),q=(document.getElementById('vex-tmdb-query')?.value||'').trim(),out=document.getElementById('vex-tmdb-results');if(!key){if(out)out.textContent='Configure e salve sua chave API primeiro.';return}if(!q){if(out)out.textContent='Digite o nome de um filme para pesquisar.';return}if(out)out.textContent='Pesquisando na TMDB...';try{const r=await fetch('https://api.themoviedb.org/3/search/movie?api_key='+encodeURIComponent(key)+'&language=pt-BR&include_adult=false&query='+encodeURIComponent(q));const data=await r.json();if(!r.ok)throw new Error(data.status_message||'Falha na pesquisa.');if(!data.results?.length){out.textContent='Nenhum filme encontrado.';return}out.innerHTML=data.results.slice(0,12).map(m=>{const poster=m.poster_path?'https://image.tmdb.org/t/p/w342'+m.poster_path:'';const title=(m.title||'Sem título').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));const year=(m.release_date||'').slice(0,4);const overview=(m.overview||'Sem sinopse disponível.').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));return `<article style="overflow:hidden;border:1px solid #ffffff20;border-radius:11px;background:#ffffff09"><img src="${poster}" alt="" loading="lazy" style="width:100%;aspect-ratio:2/3;object-fit:cover;background:#17132a"><div style="padding:9px"><b style="font-size:12px">${title}</b><small style="display:block;color:#bdb3d8;margin:4px 0">${year}</small><p style="font-size:10px;color:#c9c0dc;line-height:1.4">${overview.slice(0,150)}${overview.length>150?'…':''}</p></div></article>`}).join('')}catch(e){out.textContent='Erro na pesquisa: '+(e.message||'verifique a conexão')}}
-
+function showSettingsGroup(group,btn){document.querySelectorAll('.vex-settings-nav button').forEach(x=>x.classList.remove('selected'));if(btn)btn.classList.add('selected');const s=getVexSettings(),el=document.getElementById('vex-settings-content');let h='';if(group==='appearance'){const palette=[['purple','#b65cff','Roxo'],['blue','#399dff','Azul'],['red','#ff526d','Vermelho'],['green','#35c98b','Verde'],['pink','#ef65c8','Rosa'],['orange','#ff9b45','Laranja'],['cyan','#35d5df','Ciano']];h=`<div class="vex-setting-section"><h3>Aparência do VEX</h3><p>Escolha as cores e o estilo da interface.</p><b style="font-size:12px">Cor principal</b><div class="vex-colors">${palette.map(([k,c,n])=>`<button type="button" class="vex-color ${s.theme===k?'active':''}" style="--swatch:${c}" aria-pressed="${s.theme===k}" onclick="saveVexSetting('theme','${k}');showSettingsGroup('appearance',document.querySelector('.vex-settings-nav button'))"><span class="vex-color-dot"></span><span>${n}</span></button>`).join('')}</div>${settingRow('Modo de exibição','Escolha o tema visual',selectSetting('mode',[['dark','Escuro'],['light','Claro'],['system','Automático']]))}${settingRow('Densidade da interface','Espaçamento dos cards',selectSetting('density',[['comfortable','Confortável'],['compact','Compacto']]))}</div>`}else if(group==='playback'){h=`<div class="vex-setting-section"><h3>Reprodução</h3><p>Configure como os vídeos devem iniciar e continuar.</p>${checkSetting('autoplay','Reprodução automática','Iniciar o vídeo automaticamente quando possível')}${checkSetting('autoNext','Próximo episódio automático','Avançar para o próximo episódio quando disponível')}${settingRow('Qualidade preferida','A qualidade pode depender do servidor',selectSetting('quality',[['auto','Automática'],['1080','Full HD · 1080p'],['720','HD · 720p'],['480','Economia · 480p']]))}${settingRow('Volume padrão','Volume inicial do player',`<input type="range" min="0" max="100" value="${s.volume}" oninput="saveVexSetting('volume',Number(this.value))">`)}</div>`}else if(group==='language'){h=`<div class="vex-setting-section"><h3>Idioma e legendas</h3><p>Preferências de idioma para a interface e reprodução.</p>${settingRow('Idioma da interface','Idioma dos menus do VEX',selectSetting('language',[['pt-BR','Português (Brasil)'],['en','English'],['es','Español']]))}${settingRow('Legendas','Preferência de legendas',selectSetting('subtitles',[['on','Ativadas quando disponíveis'],['off','Desativadas'],['forced','Somente forçadas']]))}${settingRow('Tamanho das legendas','Ajuste de leitura',selectSetting('subtitleSize',[['small','Pequeno'],['medium','Médio'],['large','Grande']]))}</div>`}else if(group==='privacy'){h=`<div class="vex-setting-section"><h3>Privacidade e atividade</h3><p>Controle o que fica salvo neste aparelho.</p>${checkSetting('rememberHistory','Salvar histórico','Guardar os títulos abertos neste dispositivo')}${checkSetting('personalized','Personalização local','Usar suas preferências para organizar a experiência')}${checkSetting('notifications','Notificações','Permitir avisos dentro da interface VEX')}</div>`}else if(group==='accessibility'){h=`<div class="vex-setting-section"><h3>Acessibilidade</h3><p>Opções para deixar a navegação mais confortável.</p>${checkSetting('reduceMotion','Reduzir animações','Diminuir movimentos e transições da interface')}${settingRow('Tamanho do texto','Ajuste visual geral',selectSetting('textSize',[['normal','Normal'],['large','Grande'],['xlarge','Muito grande']]))}${checkSetting('highContrast','Maior contraste','Realçar bordas e textos da interface')}</div>`}else if(group==='storage'){h=`<div class="vex-setting-section"><h3>Dados e armazenamento</h3><p>Gerencie dados guardados localmente pelo VEX.</p>${checkSetting('dataSaver','Economia de dados','Preferir configurações mais leves quando disponíveis')}${settingRow('Histórico salvo',`${vexRead(VEX_STORE.history,[]).length} título(s)`, `<button onclick="clearVexHistory()">Limpar histórico</button>`)}${settingRow('Minha lista',`${vexRead(VEX_STORE.favorites,[]).length} título(s) salvo(s)`, `<button onclick="clearVexFavorites()">Limpar lista</button>`)}</div>`}else if(group==='interface'){h=`<div class="vex-setting-section"><h3>Interface e navegação</h3><p>Ajustes extras para organizar sua experiência sem mudar o visual principal.</p>${checkSetting('showClock','Mostrar relógio','Exibir ou ocultar o relógio do cabeçalho')}${checkSetting('compactCards','Cards compactos','Deixar os cards um pouco mais compactos')}${checkSetting('showContinue','Mostrar Continuar assistindo','Preferência para a área de reprodução recente')}${checkSetting('rememberLastSection','Lembrar última seção','Guardar esta preferência neste aparelho')}${checkSetting('confirmClear','Confirmar ações de limpeza','Pedir confirmação antes de apagar histórico ou favoritos')}</div>`}else if(group==='backup'){h=`<div class="vex-setting-section"><h3>Backup e diagnóstico</h3><p>Faça uma cópia das suas preferências ou confira os dados locais do VEX.</p>${settingRow('Exportar configurações','Salvar uma cópia das preferências em JSON',`<button onclick="downloadVexSettings()">Exportar backup</button>`)}${settingRow('Importar configurações','Restaurar preferências de um backup JSON',`<input type="file" accept="application/json,.json" onchange="importVexSettings(this.files[0]);this.value=''">`)}${settingRow('Itens na Minha lista',String(vexRead(VEX_STORE.favorites,[]).length)+' título(s)','<span>Armazenamento local</span>')}${settingRow('Itens no histórico',String(vexRead(VEX_STORE.history,[]).length)+' título(s)','<span>Armazenamento local</span>')}${settingRow('Armazenamento','Os dados desta versão ficam neste navegador/aparelho.','<span>Local</span>')}</div>`}else{h=`<div class="vex-setting-section"><h3>Conta e aplicativo</h3><p>Informações e ações do VEX.</p>${settingRow('Conta','Gerencie seu perfil VEX',`<button onclick="closeVexSettings();openProfile()">Abrir perfil</button>`)}${settingRow('Versão','VEX Streaming · Interface personalizada','<span style="font-size:11px;color:#bdb3d8">VEX Web</span>')}${settingRow('Preferências','Restaurar as configurações iniciais',`<button onclick="resetVexSettings()">Restaurar padrão</button>`)}</div>`}el.innerHTML=h}
 function openVexSettings(){document.getElementById('vex-settings').classList.add('open');showSettingsGroup('appearance',document.querySelector('.vex-settings-nav button'))}
 function closeVexSettings(){document.getElementById('vex-settings').classList.remove('open')}
 function downloadVexSettings(){const payload={app:'VEX Streaming',format:1,exportedAt:new Date().toISOString(),settings:getVexSettings()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='vex-configuracoes-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showVexToast('Backup de configurações exportado')}
@@ -677,4 +840,893 @@ try{
  </div>
 </section>
 
+
+
+/* ==========================================================
+   VEX STREAMING — SEMANA 1
+   Atualização visual e navegação.
+   Camada CSS aditiva: preserva IDs, conteúdo e JavaScript.
+   ========================================================== */
+:root{
+  --vex-accent:#a970ff;
+  --vex-accent-rgb:169,112,255;
+  --vex-bg:#080710;
+  --vex-surface:#12101d;
+  --vex-surface-2:#1a1628;
+  --vex-border:rgba(255,255,255,.12);
+  --vex-text:#f8f6ff;
+  --vex-muted:#b9b2ca;
+  --vex-radius:18px;
+}
+html,body{
+  background-color:var(--vex-bg);
+  color:var(--vex-text);
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(126,67,190,.20),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(74,54,150,.16),transparent 32%),
+    linear-gradient(180deg,#0c0915 0%,#080710 62%,#0b0912 100%);
+}
+body:before{
+  opacity:.34;
+  filter:blur(54px);
+}
+.app{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:15px !important;
+  width:100%;
+  max-width:1600px;
+  padding:22px clamp(14px,3vw,38px) 34px !important;
+}
+.rail{
+  position:sticky;
+  top:10px;
+  z-index:30;
+  width:100%;
+  min-height:64px;
+  height:auto !important;
+  align-self:stretch;
+  flex-direction:row !important;
+  justify-content:flex-start;
+  gap:10px !important;
+  padding:10px 14px !important;
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:18px !important;
+  background:rgba(15,12,25,.88) !important;
+  box-shadow:0 12px 36px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(22px);
+}
+.rail .logo{
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
+  margin:0 12px 0 0 !important;
+  font-size:23px;
+  background:linear-gradient(145deg,#d18aff 0%,#8953e9 55%,#5534a7 100%);
+  box-shadow:0 0 24px rgba(169,112,255,.30);
+}
+.rail button{
+  width:42px !important;
+  height:42px !important;
+  flex:0 0 42px;
+  border:1px solid transparent !important;
+  border-radius:12px !important;
+  color:#d9d2e8 !important;
+  background:transparent !important;
+  font-size:20px !important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease;
+}
+.rail button:hover,.rail button.active{
+  color:#fff !important;
+  background:rgba(169,112,255,.16) !important;
+  border-color:rgba(190,153,255,.28) !important;
+  box-shadow:none !important;
+}
+.content{
+  grid-template-columns:minmax(0,1fr) 270px !important;
+  gap:18px !important;
+  align-items:start;
+}
+.main-panel,.side-panel{
+  border:1px solid var(--vex-border) !important;
+  border-radius:20px !important;
+  background:linear-gradient(155deg,rgba(25,21,38,.96),rgba(14,12,23,.96)) !important;
+  box-shadow:0 18px 55px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035) !important;
+  backdrop-filter:blur(18px);
+}
+.main-panel{padding:clamp(14px,2vw,24px) !important}
+.side-panel{padding:18px !important}
+.topbar{
+  min-height:54px;
+  height:auto !important;
+  flex-wrap:wrap;
+  gap:12px !important;
+  margin-bottom:16px !important;
+}
+.mini-brand{
+  gap:9px !important;
+  font-size:16px !important;
+  letter-spacing:2px !important;
+}
+.mini-mark{
+  width:36px !important;
+  height:36px !important;
+  font-size:19px !important;
+  background:linear-gradient(145deg,#d18aff,#8953e9 58%,#5534a7) !important;
+  box-shadow:0 0 20px rgba(169,112,255,.25) !important;
+}
+.tabs{
+  max-width:100%;
+  gap:4px !important;
+  padding:5px !important;
+  border:1px solid rgba(255,255,255,.09) !important;
+  border-radius:13px !important;
+  background:rgba(255,255,255,.035) !important;
+}
+.tabs button{
+  padding:9px 13px !important;
+  border-radius:9px !important;
+  color:#c9c2d8 !important;
+  font-size:11px !important;
+  font-weight:650;
+}
+.tabs button.active{
+  color:#fff !important;
+  background:linear-gradient(115deg,#985fe8,#7549c5) !important;
+  box-shadow:0 5px 16px rgba(126,76,196,.22) !important;
+}
+.top-actions{gap:7px !important}
+.top-actions button,.round{
+  width:36px !important;
+  height:36px !important;
+  border:1px solid rgba(255,255,255,.12) !important;
+  border-radius:11px !important;
+  background:rgba(255,255,255,.045) !important;
+  color:#e9e2f5 !important;
+  font-size:15px !important;
+}
+.vex-statusline{
+  margin-bottom:16px;
+  border:1px solid rgba(255,255,255,.08) !important;
+  border-radius:14px !important;
+  background:rgba(255,255,255,.025) !important;
+}
+.hero{
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:17px !important;
+  box-shadow:0 14px 34px rgba(0,0,0,.18);
+}
+.hero:before{
+  background:linear-gradient(90deg,rgba(9,7,17,.92),rgba(9,7,17,.34) 78%),linear-gradient(0deg,rgba(9,7,17,.92),transparent 72%) !important;
+}
+.section-title{margin-top:22px !important}
+.section-title h2{font-size:15px !important;font-weight:750 !important}
+.section-title span{font-size:11px !important;color:#bca7e8 !important}
+.movie{
+  border:1px solid rgba(255,255,255,.09) !important;
+  border-radius:13px !important;
+  background:rgba(255,255,255,.035) !important;
+}
+.movie:hover{
+  border-color:rgba(183,143,255,.65) !important;
+  box-shadow:0 10px 26px rgba(93,57,147,.22) !important;
+}
+.movie-info{padding:9px 10px 11px !important}
+.movie-info b{font-size:11px !important}
+.movie-info small{font-size:9px !important;color:#aaa1bb !important}
+.poster{background:#191426 !important}
+.side-heading b{font-size:12px !important}
+.side-heading span{font-size:10px !important}
+.trailer{border-radius:12px !important;border-color:rgba(255,255,255,.10) !important}
+.history-title{font-size:11px !important}
+.history-item{font-size:10px !important;color:#ded7e9 !important}
+.vex-footer{
+  margin:18px 0 0 !important;
+  padding:18px 20px !important;
+  border:1px solid rgba(255,255,255,.08) !important;
+  border-radius:15px !important;
+  background:rgba(255,255,255,.025) !important;
+  color:#a9a0b8 !important;
+}
+.vex-footer strong{color:#eee7fa !important;letter-spacing:2px}
+.vex-library-card,.vex-settings-card,.profile-card,.modal-card{
+  border:1px solid rgba(255,255,255,.13) !important;
+  border-radius:22px !important;
+  background:linear-gradient(150deg,#211a31 0%,#100e19 75%) !important;
+  box-shadow:0 28px 90px rgba(0,0,0,.52) !important;
+}
+.vex-library-tabs button,.vex-settings-nav button{
+  border-radius:11px !important;
+  border-color:rgba(255,255,255,.10) !important;
+  background:rgba(255,255,255,.035) !important;
+  color:#d9d1e5 !important;
+}
+.vex-settings-nav button.selected{
+  border-color:rgba(169,112,255,.55) !important;
+  background:rgba(169,112,255,.16) !important;
+  color:#fff !important;
+}
+.profile-btn,.vex-settings-actions button,.servers button{
+  border-radius:11px !important;
+}
+.profile-btn.primary{
+  background:linear-gradient(110deg,#985fe8,#7549c5) !important;
+}
+.profile-avatar{
+  background:linear-gradient(145deg,#d18aff,#8953e9 58%,#5534a7) !important;
+}
+.vex-toast{
+  border:1px solid rgba(255,255,255,.13) !important;
+  border-radius:12px !important;
+  background:rgba(25,20,36,.96) !important;
+}
+.bottom-nav{
+  border:1px solid rgba(255,255,255,.13) !important;
+  background:rgba(15,12,25,.94) !important;
+  box-shadow:0 12px 36px rgba(0,0,0,.42) !important;
+}
+.bottom-nav button{color:#d7cfe5 !important}
+.bottom-nav button.home{
+  background:linear-gradient(135deg,#a970ff,#7046c7) !important;
+  box-shadow:0 5px 18px rgba(145,91,224,.28) !important;
+}
+
+/* Foco claro para teclado e controle remoto de Smart TV */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid #d8b8ff !important;
+  outline-offset:3px !important;
+  box-shadow:0 0 0 5px rgba(169,112,255,.22) !important;
+}
+body.device-tv button,body.device-tv a,body.device-tv input,body.device-tv select{
+  scroll-margin:100px;
+}
+body.device-tv button:focus-visible,body.device-tv a:focus-visible{
+  outline-width:4px !important;
+  outline-offset:4px !important;
+  transform:scale(1.035);
+}
+
+/* Responsividade: navegação inferior como principal no celular */
+@media(max-width:760px){
+  .app{
+    display:flex !important;
+    flex-direction:column !important;
+    gap:8px !important;
+    padding:8px 10px calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+  .rail{display:none !important}
+  .content{display:block !important}
+  .main-panel{padding:12px !important;border-radius:17px !important}
+  .side-panel{display:none !important}
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:9px !important;
+    margin-bottom:12px !important;
+  }
+  .mini-brand{font-size:14px !important}
+  .mini-mark{width:32px !important;height:32px !important}
+  .tabs{
+    flex:1 1 100%;
+    order:3;
+    overflow-x:auto;
+    justify-content:flex-start;
+    scrollbar-width:none;
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;font-size:10px !important;padding:8px 11px !important}
+  .top-actions{display:flex !important}
+  .top-actions button{width:32px !important;height:32px !important}
+  .vex-statusline{margin-bottom:12px}
+  .hero{min-height:220px !important}
+  .section-title{margin:17px 2px 9px !important}
+  .section-title h2{font-size:13px !important}
+  .recommendations{gap:8px !important}
+  .poster{height:clamp(100px,30vw,150px) !important}
+  .movie-info b{font-size:10px !important}
+  .movie-info small{font-size:8px !important}
+  .bottom-nav{
+    bottom:max(8px,env(safe-area-inset-bottom)) !important;
+    width:min(94%,440px) !important;
+    height:58px !important;
+    padding:6px 10px !important;
+  }
+  .bottom-nav button{font-size:17px !important}
+  .bottom-nav button.home{height:43px !important}
+  .vex-footer{margin-top:12px !important;padding:14px !important}
+}
+@media(max-width:390px){
+  .app{padding-left:7px !important;padding-right:7px !important}
+  .main-panel{padding:9px !important}
+  .hero{min-height:195px !important}
+  .recommendations{gap:6px !important}
+  .poster{height:94px !important}
+}
+@media(min-width:761px) and (max-width:1050px){
+  .content{grid-template-columns:minmax(0,1fr) 220px !important}
+  .app{padding-left:16px !important;padding-right:16px !important}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+
+<script id="vex-week1-interactions">
+(function(){
+  const $ = (s,root=document)=>root.querySelector(s);
+  const search = $('#search');
+  if(search){
+    search.setAttribute('autocomplete','off');
+    search.setAttribute('enterkeyhint','search');
+    const wrap=search.closest('.search-wrap');
+    if(wrap && !$('.vex-search-clear',wrap)){
+      const clear=document.createElement('button');
+      clear.type='button';
+      clear.className='vex-search-clear';
+      clear.setAttribute('aria-label','Limpar busca');
+      clear.title='Limpar busca';
+      clear.textContent='×';
+      wrap.appendChild(clear);
+      const sync=()=>{
+        clear.classList.toggle('visible',!!search.value);
+        clear.setAttribute('aria-hidden',search.value?'false':'true');
+      };
+      clear.addEventListener('click',()=>{
+        search.value='';
+        search.dispatchEvent(new Event('input',{bubbles:true}));
+        search.focus();
+        sync();
+      });
+      search.addEventListener('input',sync);
+      sync();
+    }
+  }
+
+  // Fecha a camada superior com Escape e devolve o foco ao controle anterior.
+  let lastTrigger=null;
+  document.addEventListener('click',e=>{
+    const trigger=e.target.closest('button,[role="button"]');
+    if(trigger && (
+      trigger.getAttribute('onclick')?.includes('openProfile') ||
+      trigger.getAttribute('onclick')?.includes('openVexSettings') ||
+      trigger.getAttribute('onclick')?.includes('openVexPage') ||
+      trigger.getAttribute('onclick')?.includes('playMovie')
+    )) lastTrigger=trigger;
+  },true);
+
+  function syncScrollLock(){
+    const open = ['#profile-overlay','#vex-settings','#vex-library','#modal']
+      .some(sel=>$(sel)?.classList.contains('open'));
+    document.body.classList.toggle('vex-overlay-open',open);
+  }
+  const observer=new MutationObserver(syncScrollLock);
+  ['#profile-overlay','#vex-settings','#vex-library','#modal'].forEach(sel=>{
+    const el=$(sel);
+    if(el) observer.observe(el,{attributes:true,attributeFilter:['class']});
+  });
+  syncScrollLock();
+
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){
+      const layers=[
+        ['#modal','closeModal'],
+        ['#profile-overlay','closeProfile'],
+        ['#vex-settings','closeVexSettings'],
+        ['#vex-library','closeVexPage']
+      ];
+      for(const [sel,fn] of layers){
+        if($(sel)?.classList.contains('open')){
+          if(typeof window[fn]==='function') window[fn]();
+          setTimeout(()=>lastTrigger?.isConnected && lastTrigger.focus(),0);
+          break;
+        }
+      }
+    }
+    if((e.key==='/' || (e.ctrlKey && e.key.toLowerCase()==='k')) &&
+       !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)){
+      if(search){e.preventDefault();search.focus();}
+    }
+  });
+
+  // Mantém o botão de formato sincronizado com a preferência já salva.
+  try{
+    const mode=localStorage.getItem('vex-device-mode');
+    if(mode && typeof window.setDeviceMode==='function'){
+      const btn=$(`.device-switcher [data-device="${mode}"]`);
+      window.setDeviceMode(mode,btn);
+    }
+  }catch(_){}
+})();
+</script>
+
+
+<script id="vex-week1-final-interactions">
+(function(){
+  'use strict';
+  const doc=document, win=window;
+  const make=(tag,cls,text)=>{
+    const el=doc.createElement(tag);
+    if(cls)el.className=cls;
+    if(text!==undefined)el.textContent=text;
+    return el;
+  };
+
+  // Progresso discreto da página e retorno ao topo.
+  const progress=make('div','vex-week1-progress');
+  progress.setAttribute('aria-hidden','true');
+  progress.appendChild(make('i'));
+  doc.body.appendChild(progress);
+  const top=make('button','vex-week1-top','↑');
+  top.type='button';top.setAttribute('aria-label','Voltar ao topo');top.title='Voltar ao topo';
+  doc.body.appendChild(top);
+  let ticking=false;
+  function updateScrollUI(){
+    const root=doc.documentElement;
+    const max=root.scrollHeight-win.innerHeight;
+    const pct=max>0?Math.min(100,Math.max(0,(win.scrollY/max)*100)):0;
+    progress.firstElementChild.style.width=pct+'%';
+    top.classList.toggle('visible',win.scrollY>420);
+    ticking=false;
+  }
+  win.addEventListener('scroll',()=>{
+    if(!ticking){win.requestAnimationFrame(updateScrollUI);ticking=true;}
+  },{passive:true});
+  win.addEventListener('resize',updateScrollUI,{passive:true});
+  top.addEventListener('click',()=>win.scrollTo({top:0,behavior:'smooth'}));
+  updateScrollUI();
+
+  // Toasts curtos para estados de conexão.
+  const toast=make('div','vex-week1-toast');
+  toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');
+  doc.body.appendChild(toast);
+  let toastTimer=0;
+  function notify(message){
+    toast.textContent=message;toast.classList.add('visible');
+    win.clearTimeout(toastTimer);
+    toastTimer=win.setTimeout(()=>toast.classList.remove('visible'),2600);
+  }
+  const net=make('div','vex-week1-net','Você está sem conexão. Algumas funções podem não carregar.');
+  net.setAttribute('role','status');net.setAttribute('aria-live','polite');
+  doc.body.appendChild(net);
+  win.addEventListener('offline',()=>net.classList.add('visible'));
+  win.addEventListener('online',()=>{
+    net.classList.remove('visible');notify('Conexão restabelecida.');
+  });
+  if(!navigator.onLine)net.classList.add('visible');
+
+  // Carregamento mais econômico das imagens sem alterar os endereços.
+  const images=[...doc.images];
+  images.forEach((img,index)=>{
+    if(!img.hasAttribute('loading'))img.loading=index<4?'eager':'lazy';
+    if(!img.hasAttribute('decoding'))img.decoding='async';
+    if(!img.hasAttribute('alt'))img.alt='';
+  });
+
+  // Melhor suporte a teclado em cards que já são acionáveis.
+  doc.querySelectorAll('.movie[onclick]').forEach(card=>{
+    if(!card.hasAttribute('tabindex'))card.tabIndex=0;
+    if(!card.hasAttribute('role'))card.setAttribute('role','button');
+    if(!card.hasAttribute('aria-label')){
+      const title=card.querySelector('h3,.title,.movie-title,[data-title]')?.textContent?.trim();
+      if(title)card.setAttribute('aria-label','Abrir '+title);
+    }
+    card.addEventListener('keydown',e=>{
+      if(e.target!==card)return;
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}
+    });
+  });
+
+  // Evita que o foco se perca atrás de janelas abertas.
+  const layers=['#modal','#profile-overlay','#vex-settings','#vex-library'];
+  let previousFocus=null;
+  function visibleLayer(){
+    for(const selector of layers){
+      const el=doc.querySelector(selector);
+      if(el?.classList.contains('open'))return el;
+    }
+    return null;
+  }
+  doc.addEventListener('click',e=>{
+    const trigger=e.target.closest('button,[role="button"]');
+    if(trigger && (trigger.getAttribute('onclick')||'').match(/openModal|openProfile|openVexSettings|openVexPage|playMovie/))
+      previousFocus=trigger;
+  },true);
+  doc.addEventListener('keydown',e=>{
+    if(e.key!=='Tab')return;
+    const layer=visibleLayer();
+    if(!layer)return;
+    const focusables=[...layer.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+      .filter(el=>el.getClientRects().length);
+    if(!focusables.length){e.preventDefault();layer.tabIndex=-1;layer.focus();return;}
+    const first=focusables[0],last=focusables[focusables.length-1];
+    if(e.shiftKey && doc.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey && doc.activeElement===last){e.preventDefault();first.focus();}
+  });
+  const focusObserver=new MutationObserver(()=>{
+    const layer=visibleLayer();
+    if(layer && !layer.contains(doc.activeElement)){
+      const target=layer.querySelector('button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])');
+      if(target)target.focus({preventScroll:true});
+    }else if(!layer && previousFocus?.isConnected){
+      // Não força foco em cada mutação; só restaura se o foco ficou no body.
+      if(doc.activeElement===doc.body)previousFocus.focus({preventScroll:true});
+    }
+  });
+  layers.forEach(selector=>{
+    const el=doc.querySelector(selector);
+    if(el)focusObserver.observe(el,{attributes:true,attributeFilter:['class']});
+  });
+
+  // Atalho de busca acessível também em teclados móveis com teclado físico.
+  doc.addEventListener('keydown',e=>{
+    const search=doc.querySelector('#search');
+    if(!search || e.altKey || e.metaKey)return;
+    if((e.key==='/' || (e.ctrlKey&&e.key.toLowerCase()==='k')) &&
+       !['INPUT','TEXTAREA','SELECT'].includes(doc.activeElement?.tagName)){
+      e.preventDefault();search.focus();
+    }
+  });
+
+})();
+</script>
+
+
+<script id="vex-week1-accessibility-finish-js">
+(function(){
+  const link=document.createElement('a');
+  link.className='vex-skip-link';
+  link.href='#main-content';
+  link.textContent='Pular para o conteúdo principal';
+  document.body.insertBefore(link,document.body.firstChild);
+  link.addEventListener('click',()=>{
+    const main=document.getElementById('main-content');
+    if(main){main.focus({preventScroll:true});}
+  });
+
+  // Anuncia mudança de página sem interceptar os controles existentes.
+  const main=document.getElementById('main-content');
+  if(main && !main.hasAttribute('aria-label')) main.setAttribute('aria-label','Conteúdo principal do VEX Streaming');
+
+  // Evita zoom acidental por duplo toque em botões, preservando zoom por pinça.
+  let lastTouchEnd=0;
+  document.addEventListener('touchend',event=>{
+    const now=Date.now();
+    if(now-lastTouchEnd<=280 && event.target.closest('button,[role="button"]')){
+      event.preventDefault();
+    }
+    lastTouchEnd=now;
+  },{passive:false});
+})();
+</script>
+
+<style id="vex-week1-ultimate-styles">
+/* Semana 1 — Minha Jornada, fila e status pessoais */
+.vex-library-tabs button.selected{background:var(--vex-accent-soft,rgba(182,92,255,.18));border-color:var(--vex-accent,#b65cff);color:#fff;box-shadow:inset 0 0 0 1px var(--vex-accent,#b65cff)}
+.vex-collection-tools{position:absolute;z-index:6;left:8px;right:8px;bottom:8px;display:flex;justify-content:space-between;gap:7px;pointer-events:none}
+.vex-mini-action{pointer-events:auto;width:30px;height:30px;border:1px solid #ffffff80;border-radius:50%;background:#090817d9;color:#fff;font-size:17px;font-weight:900;display:grid;place-items:center;backdrop-filter:blur(9px);box-shadow:0 4px 13px #0008;transition:transform .18s,border-color .18s,background .18s}
+.vex-mini-action:hover{transform:scale(1.1);border-color:var(--vex-accent);background:#21143b}
+.vex-mini-action.active{background:var(--vex-accent);border-color:#fff;color:#fff;box-shadow:0 0 15px var(--vex-glow,rgba(182,92,255,.35))}
+.vex-modal-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 13px}
+.vex-modal-actions button{border:1px solid #ffffff2c;border-radius:10px;padding:9px 12px;background:#ffffff0b;color:#eee7ff;font-size:11px;font-weight:750;cursor:pointer;transition:.18s}
+.vex-modal-actions button:hover,.vex-modal-actions button.active{border-color:var(--vex-accent);background:var(--vex-accent-soft);color:#fff}
+.vex-journal-dashboard{grid-column:1/-1;min-width:0}
+.vex-journal-welcome{padding:18px 19px;border:1px solid #ffffff22;border-radius:17px;background:radial-gradient(ellipse at 85% 0%,var(--vex-glow,rgba(182,92,255,.2)),transparent 48%),linear-gradient(125deg,#ffffff13,#ffffff05);margin-bottom:13px}
+.vex-journal-welcome>span{font-size:9px;letter-spacing:2px;color:var(--vex-accent);font-weight:950}
+.vex-journal-welcome h3{font-size:clamp(21px,4vw,29px);margin:7px 0 5px;color:#fff}
+.vex-journal-welcome p{font-size:12px;color:#c8bedf;margin:0;line-height:1.55}
+.vex-journal-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:13px}
+.vex-journal-stats article{min-width:0;padding:13px 12px;border:1px solid #ffffff20;border-radius:14px;background:linear-gradient(145deg,#ffffff12,#ffffff05)}
+.vex-journal-stats small,.vex-journal-stats span{display:block;color:#bcb2d6;font-size:9px}
+.vex-journal-stats strong{display:block;font-size:25px;line-height:1.2;margin:7px 0 3px;color:#fff;font-variant-numeric:tabular-nums}
+.vex-journal-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 19px}
+.vex-journal-shortcuts button,.vex-journal-section-head button,.vex-journal-collection-head button{border:1px solid #ffffff25;border-radius:10px;background:#ffffff0b;color:#f1eaff;padding:9px 12px;font-size:10px;font-weight:750;cursor:pointer}
+.vex-journal-shortcuts button:hover,.vex-journal-section-head button:hover,.vex-journal-collection-head button:hover{border-color:var(--vex-accent);background:var(--vex-accent-soft)}
+.vex-journal-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.vex-journal-section-head b{display:block;font-size:13px;color:#fff}
+.vex-journal-section-head small{display:block;font-size:10px;color:#bdb3d5;margin-top:3px}
+.vex-journal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.vex-journal-item{min-width:0;display:flex;align-items:center;gap:10px;padding:8px;border:1px solid #ffffff19;border-radius:13px;background:#ffffff09}
+.vex-journal-item>img,.vex-journal-art{width:49px;height:66px;object-fit:cover;flex:none;border-radius:8px;background:linear-gradient(145deg,var(--vex-accent),#18234d)}
+.vex-journal-art{display:grid;place-items:center;color:#fff;font-weight:950;font-size:13px}
+.vex-journal-item-copy{min-width:0;flex:1}
+.vex-journal-item-copy strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;color:#fff}
+.vex-journal-item-copy small{display:block;margin-top:5px;color:#bcb2d6;font-size:9px}
+.vex-journal-item-actions{display:flex;gap:5px;flex:none}
+.vex-journal-item-actions button{width:29px;height:29px;border-radius:9px;border:1px solid #ffffff22;background:#ffffff0c;color:#fff;font-weight:850;cursor:pointer}
+.vex-journal-item-actions button:hover{border-color:var(--vex-accent);background:var(--vex-accent-soft)}
+.vex-journal-collection-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#c8bedf;font-size:10px;margin-bottom:3px}
+.vex-journal-backup{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:14px;margin-top:18px;border:1px solid #ffffff20;border-radius:14px;background:#ffffff08}
+.vex-journal-backup b{display:block;font-size:11px}.vex-journal-backup small{display:block;color:#bcb2d6;font-size:9px;margin-top:4px;max-width:360px;line-height:1.5}
+.vex-journal-backup-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.vex-journal-backup-actions button,.vex-journal-backup-actions label{border:1px solid var(--vex-accent);border-radius:9px;padding:9px 11px;background:var(--vex-accent-soft);color:#fff;font-size:10px;font-weight:800;cursor:pointer}
+.vex-journal-backup-actions input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.vex-journal-local-note{font-size:9px;color:#a89cbe;line-height:1.5;margin:11px 2px 0}
+.bottom-nav button[data-count]:after{content:attr(data-count);position:absolute;top:-5px;right:-5px;min-width:15px;height:15px;padding:0 3px;display:grid;place-items:center;border-radius:10px;background:var(--vex-accent);border:1px solid #fff;color:white;font-size:8px;font-weight:900}
+@media(max-width:650px){
+ .vex-journal-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .vex-journal-stats article{padding:11px 10px}
+ .vex-journal-list{grid-template-columns:1fr}
+ .vex-journal-welcome{padding:15px}
+ .vex-journal-shortcuts button{flex:1 1 calc(50% - 8px)}
+ .vex-journal-item{gap:8px}
+ .vex-modal-actions button{flex:1 1 calc(50% - 8px)}
+}
+@media(prefers-reduced-motion:reduce){.vex-mini-action,.vex-modal-actions button{transition:none}}
+body.vex-high-contrast .vex-journal-item,body.vex-high-contrast .vex-journal-stats article{border-color:#ffffff70}
+</style>
+<script id="vex-week1-ultimate-js">
+(function(){
+  'use strict';
+  const KEY_QUEUE='vex-watch-queue-v1';
+  const KEY_DONE='vex-completed-v1';
+  const doc=document;
+  const $=(s,r=doc)=>r.querySelector(s);
+  const $$=(s,r=doc)=>Array.from(r.querySelectorAll(s));
+  const esc=value=>String(value==null?'':value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safePoster=value=>{
+    const v=String(value||'');
+    return /^(https:\/\/|data:image\/(?:jpeg|png|webp|gif);base64,)/i.test(v) && v.length<600000 ? v : '';
+  };
+  const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}};
+  const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){window.showVexToast?.('O armazenamento deste aparelho está cheio. Libere espaço e tente novamente.');return false}};
+  const titleFor=id=>{
+    try{return (window.VEX_NAMES&&window.VEX_NAMES[id])||
+      ({tt29355505:'Toy Story 5',tt32890033:'Minions & Monsters',tt2709692:'O Grinch',124905:'Godzilla (2014)',373571:'Godzilla II: Rei dos Monstros (2019)',315011:'Shin Godzilla (2016)',940721:'Godzilla Minus One (2023)'})[id]||'Título VEX';}
+    catch(e){return 'Título VEX'}
+  };
+  const itemFor=id=>{
+    const card=$$('#movie-list .movie').find(el=>(el.getAttribute('onclick')||'').includes("'"+String(id)+"'"));
+    return {id:String(id),title:titleFor(String(id)),poster:safePoster(card?.querySelector('.poster img')?.getAttribute('src')||''),at:Date.now()};
+  };
+  const collection=(status)=>read(status==='queue'?KEY_QUEUE:KEY_DONE);
+  const inCollection=(id,status)=>collection(status).some(item=>String(item.id)===String(id));
+
+  function syncCardControls(){
+    $$('#movie-list .movie').forEach(card=>{
+      const match=(card.getAttribute('onclick')||'').match(/playMovie\(['"]([^'"]+)['"]\)/);
+      if(!match)return;
+      const id=match[1],poster=$('.poster',card);
+      if(!poster)return;
+      let tools=$('.vex-collection-tools',poster);
+      if(!tools){
+        tools=doc.createElement('div');tools.className='vex-collection-tools';
+        const q=doc.createElement('button');q.type='button';q.className='vex-mini-action';q.dataset.vexQueue=id;q.setAttribute('aria-label','Adicionar à fila Quero assistir');q.title='Quero assistir';q.textContent='＋';
+        const d=doc.createElement('button');d.type='button';d.className='vex-mini-action';d.dataset.vexDone=id;d.setAttribute('aria-label','Marcar como assistido');d.title='Marcar como assistido';d.textContent='✓';
+        tools.append(q,d);poster.appendChild(tools);
+        q.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setStatus(id,'queue')});
+        d.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setStatus(id,'done')});
+      }
+      const q=$('[data-vex-queue]',tools),d=$('[data-vex-done]',tools);
+      const queued=inCollection(id,'queue'),done=inCollection(id,'done');
+      if(q){q.classList.toggle('active',queued);q.textContent=queued?'−':'＋';q.title=queued?'Remover da fila':'Quero assistir';q.setAttribute('aria-label',q.title)}
+      if(d){d.classList.toggle('active',done);d.textContent=done?'✓':'✓';d.title=done?'Remover dos assistidos':'Marcar como assistido';d.setAttribute('aria-label',d.title)}
+    });
+    updateBadges();
+  }
+
+  function updateBadges(){
+    const fav=read(window.VEX_STORE?.favorites||'vex-favorites-v1').length;
+    const queued=read(KEY_QUEUE).length;
+    const done=read(KEY_DONE).length;
+    const pages=$$('.vex-library-tabs button');
+    pages.forEach(btn=>{
+      const label=btn.dataset.vexPage;
+      if(label==='queue')btn.textContent='Quero assistir ('+queued+')';
+      if(label==='completed')btn.textContent='Assistidos ('+done+')';
+      if(label==='list')btn.textContent='Minha lista ('+fav+')';
+    });
+    const bottom=$$('.bottom-nav button').find(b=>(b.getAttribute('onclick')||'').includes("openVexPage('list')"));
+    if(bottom){if(fav>0)bottom.dataset.count=String(fav);else delete bottom.dataset.count;bottom.style.position='relative';bottom.setAttribute('aria-label','Minha lista, '+fav+' títulos');}
+  }
+
+  function setStatus(id,status){
+    const key=status==='queue'?KEY_QUEUE:KEY_DONE;
+    const other=status==='queue'?KEY_DONE:KEY_QUEUE;
+    const current=read(key),already=current.some(item=>String(item.id)===String(id));
+    const next=already?current.filter(item=>String(item.id)!==String(id)):[itemFor(id),...current.filter(item=>String(item.id)!==String(id))];
+    if(!write(key,next))return;
+    if(!already)write(other,read(other).filter(item=>String(item.id)!==String(id)));
+    syncCardControls();
+    renderModalActions();
+    const message=already?(status==='queue'?'Removido da fila.':'Removido dos assistidos.'):(status==='queue'?'Adicionado à fila Quero assistir.':'Marcado como assistido.');
+    window.showVexToast?.(message);
+    if($('#vex-library')?.classList.contains('open')){
+      const active=$('.vex-library-tabs button.selected');
+      const page=active?.dataset.vexPage;
+      if(page==='queue'||page==='completed'||page==='dashboard')renderEnhancedPage(page);
+    }
+  }
+
+  function buildCard(item,kind){
+    const id=String(item.id||'').replace(/[^\w-]/g,'');
+    if(!id)return '';
+    const img=safePoster(item.poster);
+    const label=kind==='queue'?'Na fila Quero assistir':kind==='done'?'Concluído':kind==='history'?'Aberto recentemente':'Na Minha lista';
+    return `<article class="vex-journal-item" data-vex-play="${esc(id)}">
+      ${img?`<img src="${esc(img)}" alt="Capa de ${esc(item.title||titleFor(id))}" loading="lazy" decoding="async">`:'<div class="vex-journal-art">VEX</div>'}
+      <div class="vex-journal-item-copy"><strong>${esc(item.title||titleFor(id))}</strong><small>${label}</small></div>
+      <div class="vex-journal-item-actions"><button type="button" data-vex-play-button="${esc(id)}" aria-label="Abrir ${esc(item.title||titleFor(id))}">▶</button><button type="button" data-vex-remove="${esc(id)}" data-vex-kind="${kind}" aria-label="Remover ${esc(item.title||titleFor(id))}">×</button></div>
+    </article>`;
+  }
+
+  function renderEnhancedPage(page){
+    const content=$('#vex-library-content'),title=$('#vex-library-title'),sub=$('#vex-library-sub');
+    if(!content||!title||!sub)return;
+    const favorites=read(window.VEX_STORE?.favorites||'vex-favorites-v1');
+    const history=read(window.VEX_STORE?.history||'vex-history-v1');
+    const queue=read(KEY_QUEUE),done=read(KEY_DONE);
+    if(page==='dashboard'){
+      title.textContent='Minha Jornada';sub.textContent='Seu espaço pessoal para organizar o que você quer assistir e o que já terminou.';
+      const recent=history.slice(0,4);
+      content.innerHTML=`<section class="vex-journal-dashboard">
+        <div class="vex-journal-welcome"><span>VEX PERSONAL HUB</span><h3>Sua jornada no VEX</h3><p>Organize seus títulos, acompanhe sua atividade e mantenha tudo no seu ritmo.</p></div>
+        <div class="vex-journal-stats">
+          <article><small>Minha lista</small><strong>${favorites.length}</strong><span>Favoritos salvos</span></article>
+          <article><small>Quero assistir</small><strong>${queue.length}</strong><span>Na sua fila</span></article>
+          <article><small>Assistidos</small><strong>${done.length}</strong><span>Marcados como vistos</span></article>
+          <article><small>Histórico</small><strong>${history.length}</strong><span>Títulos abertos</span></article>
+        </div>
+        <div class="vex-journal-shortcuts"><button type="button" data-vex-open-page="list">♡ Abrir Minha lista</button><button type="button" data-vex-open-page="queue">＋ Ver Quero assistir</button><button type="button" data-vex-open-page="completed">✓ Ver assistidos</button></div>
+        <div class="vex-journal-section-head"><div><b>Atividade recente</b><small>Seus últimos títulos abertos</small></div><button type="button" data-vex-open-page="history">Ver histórico →</button></div>
+        ${recent.length?`<div class="vex-journal-list">${recent.map(x=>buildCard(x,'history')).join('')}</div>`:'<div class="vex-empty-state"><strong>Sua jornada começa aqui</strong>Abra um título do catálogo e ele aparecerá no histórico.</div>'}
+        <div class="vex-journal-backup"><div><b>Backup completo dos seus dados</b><small>Guarde Minha lista, histórico, fila, concluídos e preferências neste aparelho.</small></div><div class="vex-journal-backup-actions"><button type="button" id="vex-export-full">Exportar backup</button><label for="vex-import-full">Importar backup</label><input id="vex-import-full" type="file" accept="application/json,.json"></div></div>
+        <p class="vex-journal-local-note">Esses dados são armazenados neste navegador. Eles não são sincronizados com sua conta Google nem enviados ao Firebase.</p>
+      </section>`;
+    }else{
+      const map={queue:{name:'Quero assistir',description:'Os títulos que você separou para ver depois.',data:queue,kind:'queue',empty:'Sua fila está vazia',hint:'Use o botão ＋ nos cards do catálogo para guardar títulos aqui.'},completed:{name:'Assistidos',description:'Tudo o que você marcou como concluído.',data:done,kind:'done',empty:'Nenhum título concluído ainda',hint:'Use o botão ✓ nos cards quando terminar um título.'}};
+      const info=map[page];if(!info)return;
+      title.textContent=info.name;sub.textContent=info.description;
+      content.innerHTML=info.data.length?`<div class="vex-journal-collection-head"><span>${info.data.length} título(s)</span><button type="button" data-vex-sort="${page}">Ordenar: mais recentes</button></div><div class="vex-journal-list">${info.data.map(x=>buildCard(x,info.kind)).join('')}</div>`:`<div class="vex-empty-state"><strong>${info.empty}</strong>${info.hint}</div>`;
+    }
+    $$('.vex-library-tabs button').forEach(btn=>btn.classList.toggle('selected',btn.dataset.vexPage===page));
+    updateBadges();
+  }
+
+  function addLibraryTabs(){
+    const nav=$('.vex-library-tabs');if(!nav)return;
+    const tabs=[['dashboard','Minha Jornada'],['queue','Quero assistir'],['completed','Assistidos']];
+    tabs.forEach(([page,label])=>{
+      if($(`[data-vex-page="${page}"]`,nav))return;
+      const b=doc.createElement('button');b.type='button';b.dataset.vexPage=page;b.textContent=label;b.addEventListener('click',()=>window.openVexPage(page));nav.appendChild(b);
+    });
+    $$('button',nav).forEach(btn=>{
+      if(!btn.dataset.vexPage){
+        const m=(btn.getAttribute('onclick')||'').match(/openVexPage\('([^']+)'\)/);
+        if(m)btn.dataset.vexPage=m[1];
+      }
+    });
+  }
+
+  function renderModalActions(){
+    const modal=$('#modal'),copy=$('#modal-copy'),servers=$('.servers',modal||doc);
+    if(!modal||!copy||!servers)return;
+    let panel=$('#vex-modal-actions',modal);
+    if(!panel){panel=doc.createElement('div');panel.id='vex-modal-actions';panel.className='vex-modal-actions';copy.insertAdjacentElement('afterend',panel)}
+    const id=window.__vexActiveMovieId;
+    if(!id){panel.innerHTML='';return}
+    const queued=inCollection(id,'queue'),done=inCollection(id,'done');
+    const fav=read(window.VEX_STORE?.favorites||'vex-favorites-v1').some(x=>String(x.id)===String(id));
+    panel.innerHTML=`<button type="button" data-vex-modal-action="favorite" class="${fav?'active':''}">${fav?'♥ Na Minha lista':'♡ Minha lista'}</button><button type="button" data-vex-modal-action="queue" class="${queued?'active':''}">${queued?'− Remover da fila':'＋ Quero assistir'}</button><button type="button" data-vex-modal-action="done" class="${done?'active':''}">${done?'✓ Já assistido':'✓ Marcar assistido'}</button>`;
+    panel.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+      const action=btn.dataset.vexModalAction;
+      if(action==='favorite'){
+        const list=read(window.VEX_STORE?.favorites||'vex-favorites-v1');
+        const index=list.findIndex(x=>String(x.id)===String(id));
+        if(index>=0)list.splice(index,1);else list.unshift(itemFor(id));
+        if(write(window.VEX_STORE?.favorites||'vex-favorites-v1',list)){syncCardControls();renderModalActions();window.showVexToast?.(index>=0?'Removido da Minha lista.':'Adicionado à Minha lista.');if($('#vex-library')?.classList.contains('open'))renderEnhancedPage('dashboard')}
+      }else setStatus(id,action);
+    }));
+  }
+
+  function exportFullBackup(){
+    const payload={app:'VEX Streaming',format:'vex-full-backup-v1',exportedAt:new Date().toISOString(),settings:window.getVexSettings?.()||{},favorites:read(window.VEX_STORE?.favorites||'vex-favorites-v1'),history:read(window.VEX_STORE?.history||'vex-history-v1'),queue:read(KEY_QUEUE),completed:read(KEY_DONE)};
+    const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+    const url=URL.createObjectURL(blob),a=doc.createElement('a');a.href=url;a.download='vex-backup-completo.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);
+    window.showVexToast?.('Backup completo exportado. Guarde o arquivo em local seguro.');
+  }
+  function cleanRows(rows,limit){
+    if(!Array.isArray(rows))return [];
+    return rows.slice(0,limit).map(item=>{
+      if(!item||typeof item!=='object')return null;
+      const id=String(item.id||'').replace(/[^\w-]/g,'').slice(0,64);
+      if(!id)return null;
+      return {id,title:String(item.title||titleFor(id)).slice(0,120),poster:safePoster(item.poster),at:Number.isFinite(Number(item.at))?Number(item.at):Date.now()};
+    }).filter(Boolean);
+  }
+  function importFullBackup(file){
+    if(!file)return;
+    if(file.size>5*1024*1024){window.showVexToast?.('O arquivo de backup ultrapassa 5 MB.');return}
+    const reader=new FileReader();
+    reader.onerror=()=>window.showVexToast?.('Não foi possível ler o arquivo.');
+    reader.onload=()=>{
+      try{
+        const data=JSON.parse(reader.result);
+        if(!data||data.format!=='vex-full-backup-v1')throw new Error('Formato');
+        if(!confirm('Importar este backup? Os dados locais atuais de lista, histórico, fila e assistidos serão substituídos.'))return;
+        const settings={...(window.VEX_DEFAULTS||{}),...(data.settings||{})};
+        const bundles=[
+          [window.VEX_STORE?.favorites||'vex-favorites-v1',cleanRows(data.favorites,100)],
+          [window.VEX_STORE?.history||'vex-history-v1',cleanRows(data.history,30)],
+          [KEY_QUEUE,cleanRows(data.queue,100)],
+          [KEY_DONE,cleanRows(data.completed,100)],
+          [window.VEX_STORE?.settings||'vex-settings-v1',settings]
+        ];
+        try{bundles.forEach(([key,value])=>localStorage.setItem(key,JSON.stringify(value)))}catch(storageError){throw new Error('Armazenamento insuficiente')}
+        window.applyVexSettings?.();window.setupVexFavorites?.();window.renderVexContinue?.();syncCardControls();renderEnhancedPage('dashboard');window.showVexToast?.('Backup completo importado com sucesso.');
+      }catch(e){window.showVexToast?.(e.message==='Armazenamento insuficiente'?'Sem espaço para importar. Libere armazenamento e tente novamente.':'Esse arquivo não é um backup VEX válido.');}
+    };
+    reader.readAsText(file);
+  }
+
+  // Mantém a navegação existente e acrescenta somente as três novas áreas.
+  const originalOpen=window.openVexPage;
+  if(typeof originalOpen==='function'){
+    window.openVexPage=function(page){
+      if(page==='dashboard'||page==='queue'||page==='completed'){
+        addLibraryTabs();renderEnhancedPage(page);$('#vex-library')?.classList.add('open');return;
+      }
+      originalOpen(page);
+      $$('.vex-library-tabs button').forEach(btn=>btn.classList.toggle('selected',btn.dataset.vexPage===page));
+      updateBadges();
+    };
+  }
+  const originalPlay=window.playMovie;
+  if(typeof originalPlay==='function'){
+    window.playMovie=function(id){window.__vexActiveMovieId=String(id);const result=originalPlay(id);const servers=$('.servers');const player=$('#player');if(servers)servers.style.display='flex';if(player)player.style.display='block';renderModalActions();return result;};
+  }
+  const originalInfo=window.openInfo;
+  if(typeof originalInfo==='function'){
+    window.openInfo=function(){window.__vexActiveMovieId='';const result=originalInfo.apply(this,arguments);renderModalActions();return result;};
+  }
+  const originalFavorite=window.toggleVexFavorite;
+  if(typeof originalFavorite==='function'){
+    window.toggleVexFavorite=function(){const result=originalFavorite.apply(this,arguments);syncCardControls();if($('#vex-library')?.classList.contains('open')){const page=$('.vex-library-tabs button.selected')?.dataset.vexPage;if(page==='dashboard')renderEnhancedPage('dashboard');else if(page==='list')window.openVexPage?.('list')}return result;};
+  }
+
+  // Delegação para os cards construídos dinamicamente na Minha Jornada.
+  const library=$('#vex-library-content');
+  if(library){
+    library.addEventListener('click',e=>{
+      const open=e.target.closest('[data-vex-open-page]');
+      if(open){window.openVexPage(open.dataset.vexOpenPage);return}
+      const remove=e.target.closest('[data-vex-remove]');
+      if(remove){
+        const id=remove.dataset.vexRemove,kind=remove.dataset.vexKind;
+        const key=kind==='queue'?KEY_QUEUE:kind==='done'?KEY_DONE:kind==='history'?(window.VEX_STORE?.history||'vex-history-v1'):(window.VEX_STORE?.favorites||'vex-favorites-v1');
+        if(!confirm('Remover este título desta área?'))return;
+        write(key,read(key).filter(x=>String(x.id)!==String(id)));
+        if(kind==='history')window.renderVexContinue?.();
+        if(kind==='favorites')window.setupVexFavorites?.();
+        if(kind==='queue'||kind==='done')syncCardControls();
+        if(kind==='history'||kind==='favorites')window.openVexPage?.(kind==='history'?'history':'list');
+        else renderEnhancedPage(kind==='queue'?'queue':'completed');
+        return;
+      }
+      const play=e.target.closest('[data-vex-play-button],[data-vex-play]');
+      if(play){const id=play.dataset.vexPlayButton||play.dataset.vexPlay;window.playMovie?.(id);window.closeVexPage?.();return}
+      const sort=e.target.closest('[data-vex-sort]');
+      if(sort){
+        const page=sort.dataset.vexSort,key=page==='queue'?KEY_QUEUE:KEY_DONE;
+        const data=read(key).reverse();write(key,data);renderEnhancedPage(page);
+      }
+    });
+  }
+  doc.addEventListener('click',e=>{if(e.target.closest('#vex-export-full'))exportFullBackup()});
+  doc.addEventListener('change',e=>{
+    if(e.target&&e.target.id==='vex-import-full'){
+      importFullBackup(e.target.files?.[0]);
+      e.target.value='';
+    }
+  });
+
+  function init(){addLibraryTabs();syncCardControls();renderModalActions();updateBadges();}
+  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',init,{once:true});else init();
+  setTimeout(init,500);
+  window.addEventListener('storage',e=>{if([KEY_QUEUE,KEY_DONE,'vex-favorites-v1','vex-history-v1'].includes(e.key)){syncCardControls();updateBadges()}});
+})();
+
+</script>
 </body></html>
