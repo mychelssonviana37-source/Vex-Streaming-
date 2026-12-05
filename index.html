@@ -501,6 +501,32 @@ body.vex-auth-wait #profile-overlay{visibility:hidden!important}
 }
 </style>
 
+
+<style id="vex-external-block-toast-css">
+#vex-external-block-toast{
+  position:fixed;z-index:2147483647;top:calc(env(safe-area-inset-top,0px) + 14px);
+  left:50%;transform:translate(-50%,-18px);width:max-content;max-width:min(92vw,430px);
+  display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:15px;
+  color:#fff;background:linear-gradient(115deg,rgba(35,15,54,.97),rgba(13,10,22,.97));
+  border:1px solid rgba(202,130,255,.48);
+  box-shadow:0 12px 38px rgba(0,0,0,.48),0 0 26px rgba(166,72,255,.23);
+  font:600 13px/1.35 inherit;letter-spacing:.1px;text-align:left;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease,visibility .2s;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)
+}
+#vex-external-block-toast.show{
+  opacity:1;visibility:visible;transform:translate(-50%,0)
+}
+#vex-external-block-toast .vex-toast-icon{
+  width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;
+  border-radius:9px;background:rgba(190,100,255,.18);color:#e9baff;font-size:16px
+}
+@media(prefers-reduced-motion:reduce){
+  #vex-external-block-toast{transition:none}
+}
+</style>
+
 </head>
 <body class="vex-auth-wait">
 <script id="vex-local-preview-fix">
@@ -909,7 +935,7 @@ A.onAuthStateChanged(auth,user=>{
  <div class="vex-channel-player-card">
   <header class="vex-channel-player-head"><h2 id="vex-channel-title">Canal VEX</h2><button class="vex-close" type="button" onclick="closeVexChannel()" aria-label="Fechar player">×</button></header>
   <div class="vex-channel-frame-wrap"><iframe id="vex-channel-frame" src="about:blank" title="Player de canal VEX" sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" referrerpolicy="no-referrer" allow="autoplay *; encrypted-media *; picture-in-picture *; fullscreen *; clipboard-write *; accelerometer *; gyroscope *" allowfullscreen loading="lazy"></iframe></div>
-  <div class="vex-channel-player-foot"><span>Proteção VEX ativa: janelas extras e tentativas de abrir outra página são bloqueadas.</span><a id="vex-channel-external" href="https://streambetter.me/" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" tabindex="-1">Abrir no navegador</a></div>
+  <div class="vex-channel-player-foot"><span>Reprodução protegida pelo VEX.</span><a id="vex-channel-external" href="https://streambetter.me/" target="_blank" rel="noopener noreferrer" hidden aria-hidden="true" tabindex="-1">Abrir no navegador</a></div>
  </div>
 </section>
 
@@ -2002,20 +2028,55 @@ body.device-phone .side-panel,body.device-tv .side-panel,body.device-pc .side-pa
 </script>
 <script id="vex-popup-guard">
 (function(){
-  const nativeOpen=window.open;
+  const nativeOpen=window.open.bind(window);
+  let toastTimer=0,lastNotice=0;
+  function showBlockedNotice(){
+    const now=Date.now();
+    if(now-lastNotice<1400)return;
+    lastNotice=now;
+    let toast=document.getElementById('vex-external-block-toast');
+    if(!toast){
+      toast=document.createElement('div');
+      toast.id='vex-external-block-toast';
+      toast.setAttribute('role','status');
+      toast.setAttribute('aria-live','polite');
+      toast.innerHTML='<span class="vex-toast-icon" aria-hidden="true">✓</span><span>O VEX bloqueou a abertura de outro site. Sua reprodução continua.</span>';
+      document.body.appendChild(toast);
+    }
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>toast.classList.remove('show'),2100);
+  }
+
+  // Block popups requested by scripts, but never touch the active player or its iframe.
   window.open=function(){
-    console.warn('[VEX] Abertura de janela externa bloqueada.');
+    showBlockedNotice();
     return null;
   };
+
+  // Block links that try to open a new tab outside the VEX interface.
   document.addEventListener('click',function(event){
-    const link=event.target.closest&&event.target.closest('a[target="_blank"]');
-    if(link && !link.hidden){
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      console.warn('[VEX] Link que abriria outra aba foi bloqueado.');
+    const link=event.target.closest&&event.target.closest('a');
+    if(!link)return;
+    const target=(link.getAttribute('target')||'').toLowerCase();
+    const href=link.getAttribute('href')||'';
+    if(target==='_blank' && href && !href.startsWith('#') && !href.startsWith('javascript:')){
+      let external=true;
+      try{external=new URL(href,location.href).origin!==location.origin}catch(e){}
+      if(external){
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        showBlockedNotice();
+      }
     }
   },true);
-  window.addEventListener('pagehide',function(){window.open=nativeOpen},{once:true});
-})();
-</script>
+
+  // Catch browser-reported blocked popup attempts where supported.
+  window.addEventListener('message',function(event){
+    if(event.data && event.data.type==='VEX_EXTERNAL_NAV_BLOCKED')showBlockedNotice();
+  });
+
+  // Expose only the notice function for safe integration with VEX UI.
+  window.vexShowBlockedNotice=showBlockedNotice;
+})();</script>
 </body></html>
